@@ -1,0 +1,3812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#4f46e5" id="theme-color-meta" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Y4 Maths Hub" />
+  <title>Year 4 Maths Hub — Spring Constructivist Lab</title>
+
+  <!-- Inline SVG Favicon for Android Home Screen & Browser Tab -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%234f46e5'/%3E%3Ctext x='50' y='66' font-size='48' font-family='sans-serif' font-weight='900' fill='white' text-anchor='middle'%3EY4%3C/text%3E%3C/svg%3E" />
+
+  <style>
+    /* =========================================
+       DESIGN TOKENS & THEME SYSTEM
+       ========================================= */
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #64748b;
+
+      --primary: #4f46e5;
+      --primary-soft: #eef2ff;
+      --primary-text: #3730a3;
+
+      --emerald: #059669;
+      --emerald-soft: #ecfdf5;
+      --emerald-text: #065f46;
+
+      --cyan: #0891b2;
+      --cyan-soft: #ecfeff;
+      --cyan-text: #155e75;
+
+      --purple: #7c3aed;
+      --purple-soft: #f5f3ff;
+      --purple-text: #5b21b6;
+
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --amber-text: #92400e;
+
+      --rose: #e11d48;
+      --rose-soft: #fff1f2;
+      --rose-text: #9f1239;
+
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.14);
+      --radius: 16px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+
+      --primary: #6366f1;
+      --primary-soft: rgba(99, 102, 241, 0.18);
+      --primary-text: #c7d2fe;
+
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.18);
+      --emerald-text: #a7f3d0;
+
+      --cyan: #06b6d4;
+      --cyan-soft: rgba(6, 182, 212, 0.18);
+      --cyan-text: #a5f3fc;
+
+      --purple: #8b5cf6;
+      --purple-soft: rgba(139, 92, 246, 0.18);
+      --purple-text: #ddd6fe;
+
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.18);
+      --amber-text: #fde68a;
+
+      --rose: #f43f5e;
+      --rose-soft: rgba(244, 63, 94, 0.18);
+      --rose-text: #fecdd3;
+
+      --shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.45);
+      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.6);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100dvh;
+      overflow-x: hidden;
+    }
+
+    /* =========================================
+       APP SHELL & HEADER
+       ========================================= */
+    .app-shell {
+      max-width: 540px;
+      margin: 0 auto;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg);
+    }
+
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .back-btn {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 7px 11px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-weight: 800;
+      font-size: 0.82rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .back-btn.visible { display: inline-flex; }
+    .back-btn:active { transform: scale(0.95); }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--primary), var(--purple));
+      color: #fff;
+      font-weight: 900;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-titles { min-width: 0; }
+    .header-title {
+      font-size: 0.98rem;
+      font-weight: 900;
+      line-height: 1.15;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .header-sub {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .star-pill {
+      background: var(--amber-soft);
+      color: var(--amber-text);
+      border: 1px solid var(--amber);
+      padding: 5px 10px;
+      border-radius: 99px;
+      font-weight: 900;
+      font-size: 0.82rem;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .icon-btn:active { transform: scale(0.93); }
+
+    .app-main {
+      flex: 1;
+      padding: 12px 12px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .screen { display: none; flex-direction: column; gap: 12px; }
+    .screen.active { display: flex; }
+
+    /* =========================================
+       SHARED UI COMPONENTS
+       ========================================= */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .section-title {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .subtabs {
+      display: flex;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 5px;
+      border-radius: 14px;
+      overflow-x: auto;
+    }
+
+    .subtab-btn {
+      flex: 1;
+      min-width: fit-content;
+      padding: 9px 10px;
+      border: none;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 800;
+      font-size: 0.8rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s, color 0.15s;
+    }
+    .subtab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .subview { display: none; flex-direction: column; gap: 10px; }
+    .subview.active { display: flex; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 14px;
+      min-height: 42px;
+      border-radius: 12px;
+      border: none;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+    .btn:active { transform: scale(0.96); }
+    .btn:disabled { opacity: 0.48; cursor: not-allowed; }
+    .btn-block { width: 100%; }
+    .btn-sm { padding: 6px 10px; min-height: 34px; font-size: 0.78rem; border-radius: 9px; }
+
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-emerald { background: var(--emerald); color: #fff; }
+    .btn-amber { background: var(--amber); color: #fff; }
+    .btn-rose { background: var(--rose); color: #fff; }
+    .btn-secondary {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip-btn {
+      padding: 6px 11px;
+      min-height: 34px;
+      border-radius: 99px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+    .chip-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 44px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute;
+      inset: 0;
+      background: var(--border);
+      border-radius: 99px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .slider::before {
+      content: "";
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      left: 3px;
+      bottom: 3px;
+      background: #fff;
+      border-radius: 50%;
+      transition: 0.2s;
+    }
+    .switch input:checked + .slider { background: var(--primary); }
+    .switch input:checked + .slider::before { transform: translateX(20px); }
+
+    .feedback-box {
+      display: none;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      line-height: 1.38;
+      border: 1.5px solid transparent;
+    }
+    .feedback-box.show { display: block; }
+    .feedback-box.ok { background: var(--emerald-soft); color: var(--emerald-text); border-color: var(--emerald); }
+    .feedback-box.err { background: var(--rose-soft); color: var(--rose-text); border-color: var(--rose); }
+    .feedback-box.info { background: var(--primary-soft); color: var(--primary-text); border-color: var(--primary); }
+
+    .eq-stage {
+      background: var(--surface-alt);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 12px;
+      min-height: 92px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-align: center;
+    }
+    .eq-big {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 1.75rem;
+      font-weight: 900;
+    }
+
+    .answer-slot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 68px;
+      padding: 4px 12px;
+      border-radius: 12px;
+      border: 2px dashed var(--border);
+      background: var(--surface);
+      color: var(--primary);
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .answer-slot.active-slot {
+      border-style: solid;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    /* Custom Touch Keypad */
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin-top: 4px;
+    }
+    .key-btn {
+      min-height: 48px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 1.2rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .key-btn:active { transform: scale(0.95); background: var(--primary-soft); }
+    .key-btn.util { color: var(--text-muted); font-size: 1rem; }
+    .key-submit {
+      grid-column: 1 / -1;
+      min-height: 48px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(135deg, var(--primary), var(--purple));
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+    }
+    .key-submit:active { transform: scale(0.98); }
+
+    /* =========================================
+       SCREEN 0: HUB MENU
+       ========================================= */
+    .hub-welcome {
+      background: linear-gradient(135deg, var(--primary), var(--purple));
+      color: #fff;
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .hub-welcome h2 { font-size: 1.2rem; font-weight: 900; margin-bottom: 4px; }
+    .hub-welcome p { font-size: 0.84rem; opacity: 0.92; line-height: 1.4; }
+
+    .hub-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    @media (max-width: 340px) {
+      .hub-grid { grid-template-columns: 1fr; }
+    }
+
+    .hub-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-top: 4px solid var(--card-accent, var(--primary));
+      border-radius: 16px;
+      padding: 12px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      color: var(--text);
+      font-family: inherit;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+    .hub-card:active { transform: scale(0.97); }
+    .hub-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .hub-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: var(--card-soft, var(--primary-soft));
+      color: var(--card-text, var(--primary-text));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 1.15rem;
+    }
+    .hub-badge {
+      font-size: 0.65rem;
+      font-weight: 800;
+      padding: 3px 7px;
+      border-radius: 99px;
+      background: var(--card-soft, var(--primary-soft));
+      color: var(--card-text, var(--primary-text));
+    }
+    .hub-card h3 { font-size: 0.92rem; font-weight: 900; line-height: 1.25; margin-bottom: 3px; }
+    .hub-card p { font-size: 0.74rem; color: var(--text-muted); line-height: 1.35; }
+    .hub-card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--card-accent, var(--primary));
+      padding-top: 6px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* =========================================
+       MODULE 1: TIMES TABLES & MEMORY LAB
+       ========================================= */
+    .m1-stats-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+    .m1-stat-pill {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 7px;
+      text-align: center;
+    }
+    .m1-stat-lbl { font-size: 0.65rem; font-weight: 800; text-transform: uppercase; color: var(--text-muted); }
+    .m1-stat-val { font-size: 1.05rem; font-weight: 900; color: var(--primary); }
+
+    .comeback-badge {
+      display: none;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 99px;
+      background: var(--amber-soft);
+      color: var(--amber-text);
+      border: 1px solid var(--amber);
+      font-size: 0.72rem;
+      font-weight: 800;
+    }
+    .comeback-badge.show { display: inline-flex; }
+
+    .table-scroll {
+      overflow-x: auto;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    .mult-grid {
+      display: grid;
+      grid-template-columns: repeat(13, minmax(30px, 1fr));
+      gap: 2px;
+      background: var(--border);
+      min-width: 410px;
+    }
+    .mg-cell {
+      background: var(--surface);
+      aspect-ratio: 1 / 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+      user-select: none;
+    }
+    .mg-hdr { background: var(--surface-alt); color: var(--primary); font-weight: 900; cursor: default; }
+    .mg-hidden { color: transparent; background: var(--primary-soft); }
+    .mg-hidden.revealed { color: var(--primary-text); background: var(--surface); }
+
+    .hm-0 { background: var(--surface); color: var(--text-muted); }
+    .hm-low { background: var(--rose-soft); color: var(--rose-text); }
+    .hm-mid { background: var(--amber-soft); color: var(--amber-text); }
+    .hm-high { background: var(--emerald-soft); color: var(--emerald-text); }
+
+    .lab-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px;
+      border-radius: 12px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+    .lab-tag {
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 99px;
+    }
+    .lab-tag.need { background: var(--rose-soft); color: var(--rose-text); }
+    .lab-tag.grow { background: var(--amber-soft); color: var(--amber-text); }
+    .lab-tag.done { background: var(--emerald-soft); color: var(--emerald-text); }
+
+    /* =========================================
+       MODULE 2: DIVISION BONDS (12X + RESIDUAL)
+       ========================================= */
+    .bond-tree {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      margin: 8px 0 10px;
+    }
+    .bond-top {
+      background: linear-gradient(135deg, var(--emerald), var(--cyan));
+      color: #fff;
+      padding: 9px 22px;
+      border-radius: 99px;
+      font-size: 1.25rem;
+      font-weight: 900;
+      box-shadow: var(--shadow-sm);
+    }
+    .bond-branches {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      width: 100%;
+    }
+    .bond-bubble {
+      background: var(--surface-alt);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 9px;
+      text-align: center;
+    }
+    .bond-bubble.active {
+      border-color: var(--emerald);
+      background: var(--emerald-soft);
+    }
+    .b-lbl { font-size: 0.68rem; font-weight: 800; text-transform: uppercase; color: var(--text-muted); }
+    .b-val { font-size: 1.05rem; font-weight: 900; margin-top: 2px; }
+
+    .unit-bar-wrap {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .blocks-track {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      min-height: 34px;
+      align-items: center;
+    }
+    .grp-block {
+      padding: 6px 10px;
+      border-radius: 9px;
+      background: var(--emerald);
+      color: #fff;
+      font-weight: 900;
+      font-size: 0.82rem;
+    }
+    .rem-block {
+      padding: 6px 10px;
+      border-radius: 9px;
+      background: var(--amber);
+      color: #fff;
+      font-weight: 900;
+      font-size: 0.82rem;
+    }
+
+    .seg-bar {
+      display: grid;
+      gap: 3px;
+      padding: 4px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .seg-cell {
+      height: 22px;
+      border-radius: 5px;
+      background: var(--border);
+      transition: background 0.15s;
+    }
+    .seg-cell.filled { background: var(--emerald); }
+
+    .dec-tiles {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    .dec-tile {
+      padding: 11px 8px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-family: inherit;
+      font-weight: 900;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+    .dec-tile:active { transform: scale(0.96); }
+
+    .tri-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      padding: 12px;
+      background: var(--surface-alt);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+    }
+    .tri-top {
+      background: var(--emerald);
+      color: #fff;
+      font-size: 1.4rem;
+      font-weight: 900;
+      padding: 6px 18px;
+      border-radius: 99px;
+    }
+    .tri-bot {
+      width: 100%;
+      max-width: 240px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 1.15rem;
+      font-weight: 900;
+    }
+    .tri-eq-box {
+      padding: 9px 8px;
+      border-radius: 11px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-alt);
+      text-align: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .tri-eq-box.active { border-color: var(--primary); background: var(--primary-soft); }
+    .tri-eq-box.done { border-color: var(--emerald); background: var(--emerald-soft); color: var(--emerald-text); }
+
+    /* =========================================
+       MODULE 3: KILOMETRES & METRES TRACK STYLES
+       ========================================= */
+    .road-signs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .road-sign {
+      background: var(--surface-alt);
+      border: 2px solid var(--cyan);
+      border-radius: 14px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+    .road-sign.km-sign { border-color: var(--primary); }
+    .road-sign-lbl {
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+    }
+    .road-sign-val {
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: var(--cyan);
+      margin-top: 2px;
+    }
+    .road-sign.km-sign .road-sign-val { color: var(--primary); }
+
+    .track-outer {
+      padding: 28px 14px 26px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      touch-action: none;
+      user-select: none;
+    }
+    .track-inner {
+      position: relative;
+      height: 16px;
+      background: var(--border);
+      border-radius: 99px;
+      cursor: pointer;
+    }
+    .track-fill {
+      position: absolute;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 0%;
+      background: linear-gradient(90deg, var(--cyan), var(--primary));
+      border-radius: 99px;
+      pointer-events: none;
+    }
+    .track-fill.smooth { transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+    .track-ticks { position: absolute; inset: 0; pointer-events: none; }
+    .t-tick {
+      position: absolute;
+      top: 16px;
+      width: 1.5px;
+      height: 6px;
+      background: var(--text-muted);
+      opacity: 0.45;
+      transform: translateX(-50%);
+    }
+    .t-tick.major { height: 11px; width: 2px; opacity: 0.9; background: var(--text); }
+    .t-tick-lbl {
+      position: absolute;
+      top: 28px;
+      font-size: 0.62rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      transform: translateX(-50%);
+      white-space: nowrap;
+    }
+    .track-runner {
+      position: absolute;
+      top: 50%;
+      left: 0%;
+      transform: translate(-50%, -50%);
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 3px solid var(--primary);
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      z-index: 5;
+      pointer-events: none;
+    }
+    .track-runner.smooth { transition: left 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+    .runner-badge {
+      position: absolute;
+      bottom: 34px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 99px;
+      white-space: nowrap;
+      box-shadow: var(--shadow-sm);
+    }
+    .track-target-pin {
+      position: absolute;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--emerald);
+      border: 2px solid #fff;
+      z-index: 4;
+      pointer-events: none;
+      display: none;
+    }
+    .track-range {
+      width: 100%;
+      margin-top: 10px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    .fine-btns {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .km-bond-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+      padding: 10px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      align-items: center;
+    }
+    .km-block {
+      padding: 6px 10px;
+      border-radius: 9px;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.78rem;
+    }
+    .m-block {
+      padding: 6px 10px;
+      border-radius: 9px;
+      background: var(--cyan);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.78rem;
+    }
+
+    /* =========================================
+       MODULE 4: UK MONEY DECIMALS LAB STYLES
+       ========================================= */
+    .money-mat {
+      background: radial-gradient(circle at 50% 35%, #166534, #14532d 85%);
+      border: 3px solid #15803d;
+      border-radius: 18px;
+      padding: 12px;
+      min-height: 112px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: inset 0 4px 14px rgba(0, 0, 0, 0.35);
+      position: relative;
+      overflow: hidden;
+    }
+    .money-mat-empty {
+      color: rgba(255, 255, 255, 0.75);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-align: center;
+    }
+    .mat-divider {
+      width: 2px;
+      height: 46px;
+      background: rgba(255, 255, 255, 0.35);
+      border-radius: 2px;
+      margin: 0 2px;
+    }
+
+    .uk-coin {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      position: relative;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.35), inset 0 2px 3px rgba(255, 255, 255, 0.55);
+      text-shadow: 0 1px 1px rgba(255, 255, 255, 0.55);
+      user-select: none;
+      transition: transform 0.12s ease;
+    }
+    .uk-coin:active { transform: scale(0.9); }
+
+    .coin-200 {
+      width: 54px; height: 54px; border-radius: 50%;
+      background: radial-gradient(circle, #e2e8f0 56%, #eab308 58%, #ca8a04 100%);
+      border: 2px solid #a16207; color: #1e293b; font-size: 0.95rem;
+    }
+    .coin-100 {
+      width: 48px; height: 48px;
+      clip-path: polygon(50% 0%, 75% 7%, 93% 25%, 100% 50%, 93% 75%, 75% 93%, 50% 100%, 25% 93%, 7% 75%, 0% 50%, 7% 25%, 25% 7%);
+      background: radial-gradient(circle, #f1f5f9 50%, #facc15 53%, #ca8a04 100%);
+      color: #1e293b; font-size: 0.9rem;
+    }
+    .coin-50 {
+      width: 48px; height: 48px;
+      clip-path: polygon(50% 0%, 89% 19%, 99% 61%, 72% 95%, 28% 95%, 1% 61%, 11% 19%);
+      background: linear-gradient(145deg, #f8fafc, #cbd5e1 65%, #94a3b8);
+      color: #0f172a; font-size: 0.78rem;
+    }
+    .coin-20 {
+      width: 40px; height: 40px;
+      clip-path: polygon(50% 0%, 89% 19%, 99% 61%, 72% 95%, 28% 95%, 1% 61%, 11% 19%);
+      background: linear-gradient(145deg, #f8fafc, #cbd5e1 65%, #94a3b8);
+      color: #0f172a; font-size: 0.72rem;
+    }
+    .coin-10 {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: linear-gradient(145deg, #f8fafc, #cbd5e1 65%, #94a3b8);
+      border: 2px solid #64748b; color: #0f172a; font-size: 0.75rem;
+    }
+    .coin-5 {
+      width: 34px; height: 34px; border-radius: 50%;
+      background: linear-gradient(145deg, #f8fafc, #cbd5e1 65%, #94a3b8);
+      border: 2px solid #64748b; color: #0f172a; font-size: 0.7rem;
+    }
+    .coin-2 {
+      width: 46px; height: 46px; border-radius: 50%;
+      background: linear-gradient(145deg, #fdba74, #c2410c 70%, #9a3412);
+      border: 2px solid #7c2d12; color: #fff7ed; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5); font-size: 0.78rem;
+    }
+    .coin-1 {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: linear-gradient(145deg, #fdba74, #c2410c 70%, #9a3412);
+      border: 2px solid #7c2d12; color: #fff7ed; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5); font-size: 0.72rem;
+    }
+    .coin-split-badge {
+      padding: 8px 11px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #fff;
+      font-weight: 900;
+      font-size: 0.85rem;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+      animation: coinSplitFlip 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes coinDrop {
+      0% { opacity: 0; transform: translateY(-38px) rotateY(180deg) scale(0.7); }
+      65% { opacity: 1; transform: translateY(4px) rotateY(0deg) scale(1.08, 0.92); }
+      85% { transform: translateY(-2px) scale(0.97, 1.03); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes bundlePulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.16); filter: brightness(1.25); }
+      100% { transform: scale(1); }
+    }
+    @keyframes coinSplitFlip {
+      0% { opacity: 0; transform: rotateY(90deg) scale(0.8); }
+      100% { opacity: 1; transform: rotateY(0deg) scale(1); }
+    }
+    @keyframes victoryJump {
+      0%, 100% { transform: translateY(0); }
+      40% { transform: translateY(-14px) scale(1.08); }
+      70% { transform: translateY(-5px); }
+    }
+    .coin-anim-drop { animation: coinDrop 0.42s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .coin-anim-bundle { animation: bundlePulse 0.45s ease both; }
+    .coin-anim-win { animation: victoryJump 0.55s ease infinite; }
+
+    .coin-picker {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+      margin-top: 8px;
+    }
+    .coin-pick-btn {
+      background: var(--surface-alt);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 7px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+      min-height: 68px;
+    }
+    .coin-pick-btn:active { transform: scale(0.94); border-color: var(--primary); }
+
+    .money-pv-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 16px 1fr 1fr;
+      gap: 6px;
+      align-items: center;
+      text-align: center;
+      margin-top: 8px;
+    }
+    .money-pv-box {
+      background: var(--surface-alt);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 4px;
+    }
+    .money-pv-lbl { font-size: 0.62rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase; }
+    .money-pv-num { font-size: 1.25rem; font-weight: 900; color: var(--purple); }
+
+    .readout-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 8px;
+    }
+    .readout-box {
+      background: var(--surface-alt); border: 1px solid var(--border);
+      border-radius: 11px; padding: 8px; text-align: center;
+    }
+    .readout-lbl { font-size: 0.68rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase; }
+    .readout-val { font-size: 1.15rem; font-weight: 900; color: var(--primary); margin-top: 2px; }
+
+    /* =========================================
+       MODULE 5: GRID METHOD STYLES
+       ========================================= */
+    .area-grid {
+      display: grid; grid-template-columns: 54px 1.6fr 1fr; gap: 6px;
+      align-items: stretch; margin: 10px 0;
+    }
+    .area-hdr {
+      background: var(--surface-alt); border: 1.5px solid var(--border);
+      border-radius: 10px; display: flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 1.05rem; min-height: 44px;
+    }
+    .area-box {
+      background: var(--primary-soft); border: 2px solid var(--primary);
+      border-radius: 12px; min-height: 76px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 4px; padding: 6px; cursor: pointer;
+    }
+    .area-box.ones-box { background: var(--amber-soft); border-color: var(--amber); }
+    .area-box .mini-eq { font-size: 0.76rem; font-weight: 800; opacity: 0.85; }
+    .area-box .box-val { font-size: 1.35rem; font-weight: 900; }
+
+    /* =========================================
+       MODULE 6: PERIMETER SVG STYLES
+       ========================================= */
+    .svg-stage {
+      background: var(--surface-alt); border: 1px solid var(--border);
+      border-radius: 14px; padding: 10px; display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+    }
+    .perim-svg { width: 100%; max-width: 300px; height: auto; overflow: visible; }
+    .edge-line { stroke: var(--primary); stroke-width: 4; stroke-linecap: round; transition: stroke 0.2s ease, stroke-width 0.2s ease; }
+    .edge-line.traced { stroke: var(--amber); stroke-width: 7; }
+    .edge-label { font-size: 14px; font-weight: 800; fill: var(--text); }
+
+    /* =========================================
+       COACH DRAWER / MODAL
+       ========================================= */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65);
+      display: none; align-items: flex-end; justify-content: center; z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .coach-drawer {
+      background: var(--surface); border-top-left-radius: 22px; border-top-right-radius: 22px;
+      width: 100%; max-width: 520px; max-height: 92dvh;
+      display: flex; flex-direction: column; overflow: hidden; box-shadow: var(--shadow-md);
+    }
+    .drawer-hdr {
+      padding: 13px 16px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .drawer-body {
+      padding: 14px 16px 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px;
+    }
+    .step-card {
+      background: var(--surface-alt); border: 1px solid var(--border);
+      border-radius: 14px; padding: 12px;
+    }
+    .dot-grid { display: grid; gap: 3px; max-width: 240px; margin: 8px auto; width: 100%; }
+    .dot-cell { aspect-ratio: 1 / 1; border-radius: 3px; }
+    .dot-p1 { background: var(--primary); }
+    .dot-p2 { background: var(--amber); }
+    .dot-sub { background: var(--rose-soft); border: 1.5px dashed var(--rose); }
+    .hook-input {
+      width: 100%; padding: 9px; border-radius: 9px; border: 1.5px solid var(--border);
+      background: var(--surface); color: var(--text); font-family: inherit; font-size: 0.85rem;
+    }
+    .mini-keypad { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; margin: 8px 0; }
+    .mini-key {
+      min-height: 40px; border-radius: 9px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text); font-weight: 800; font-size: 1rem; cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- STICKY TOP HEADER -->
+    <header class="app-header">
+      <div class="header-left">
+        <button class="back-btn" id="btn-back-hub">← Menu</button>
+        <div class="brand-block" id="header-brand">
+          <div class="brand-icon">Y4</div>
+          <div class="header-titles">
+            <div class="header-title" id="header-title">Year 4 Maths Hub</div>
+            <div class="header-sub" id="header-sub">Spring Constructivist Lab</div>
+          </div>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="star-pill" title="Total Stars Earned">⭐ <span id="total-stars">0</span></div>
+        <button class="icon-btn" id="theme-toggle" aria-label="Toggle theme"></button>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="app-main">
+
+      <!-- =====================================================
+           SCREEN 0: LANDING ACTIVITY HUB MENU
+           ===================================================== -->
+      <section id="screen-hub" class="screen active">
+        <div class="hub-welcome">
+          <h2>Welcome to Year 4 Maths!</h2>
+          <p>Choose an activity from your Spring Homework Grid. Build understanding step-by-step with visual models, bonds, and memory hooks.</p>
+        </div>
+
+        <div class="hub-grid" id="hub-grid">
+          <!-- Card 1: Times Tables -->
+          <button class="hub-card" data-open="m1" style="--card-accent: var(--primary); --card-soft: var(--primary-soft); --card-text: var(--primary-text);">
+            <div class="hub-card-top">
+              <div class="hub-icon">×</div>
+              <span class="hub-badge">All Weeks · 9×</span>
+            </div>
+            <div>
+              <h3>Times Tables &amp; Memory Lab</h3>
+              <p>Tables 1–12, Build &amp; Remember coach, mnemonics &amp; heatmap.</p>
+            </div>
+            <div class="hub-card-foot">
+              <span>⭐ <span data-mod-stars="m1">0</span> stars</span>
+              <span>Open →</span>
+            </div>
+          </button>
+
+          <!-- Card 2: Division Bonds -->
+          <button class="hub-card" data-open="m2" style="--card-accent: var(--emerald); --card-soft: var(--emerald-soft); --card-text: var(--emerald-text);">
+            <div class="hub-card-top">
+              <div class="hub-icon">÷</div>
+              <span class="hub-badge">Weeks 1–2</span>
+            </div>
+            <div>
+              <h3>Division Bonds (12X + r)</h3>
+              <p>Split numbers into 12× groups + residual, fractions &amp; decimals.</p>
+            </div>
+            <div class="hub-card-foot">
+              <span>⭐ <span data-mod-stars="m2">0</span> stars</span>
+              <span>Open →</span>
+            </div>
+          </button>
+
+          <!-- Card 3: Kilometres & Metres Track -->
+          <button class="hub-card" data-open="m3" style="--card-accent: var(--cyan); --card-soft: var(--cyan-soft); --card-text: var(--cyan-text);">
+            <div class="hub-card-top">
+              <div class="hub-icon">km</div>
+              <span class="hub-badge">Week 4</span>
+            </div>
+            <div>
+              <h3>Kilometres &amp; Metres Track</h3>
+              <p>Interactive distance track &amp; translating km ↔ m.</p>
+            </div>
+            <div class="hub-card-foot">
+              <span>⭐ <span data-mod-stars="m3">0</span> stars</span>
+              <span>Open →</span>
+            </div>
+          </button>
+
+          <!-- Card 4: Money Decimals Lab (£ & p) -->
+          <button class="hub-card" data-open="m4" style="--card-accent: var(--purple); --card-soft: var(--purple-soft); --card-text: var(--purple-text);">
+            <div class="hub-card-top">
+              <div class="hub-icon">£</div>
+              <span class="hub-badge">Week 6</span>
+            </div>
+            <div>
+              <h3>Money Decimals Lab (£ &amp; p)</h3>
+              <p>UK coin animations &amp; translating pence ↔ pounds.</p>
+            </div>
+            <div class="hub-card-foot">
+              <span>⭐ <span data-mod-stars="m4">0</span> stars</span>
+              <span>Open →</span>
+            </div>
+          </button>
+
+          <!-- Card 5: Grid Method -->
+          <button class="hub-card" data-open="m5" style="--card-accent: var(--amber); --card-soft: var(--amber-soft); --card-text: var(--amber-text);">
+            <div class="hub-card-top">
+              <div class="hub-icon">⊞</div>
+              <span class="hub-badge">Week 3</span>
+            </div>
+            <div>
+              <h3>Grid Method Multiply</h3>
+              <p>Break 2-digit × 1-digit into Tens + Ones area boxes.</p>
+            </div>
+            <div class="hub-card-foot">
+              <span>⭐ <span data-mod-stars="m5">0</span> stars</span>
+              <span>Open →</span>
+            </div>
+          </button>
+
+          <!-- Card 6: Perimeter -->
+          <button class="hub-card" data-open="m6" style="--card-accent: var(--rose); --card-soft: var(--rose-soft); --card-text: var(--rose-text);">
+            <div class="hub-card-top">
+              <div class="hub-icon">▭</div>
+              <span class="hub-badge">Week 5</span>
+            </div>
+            <div>
+              <h3>Perimeter Explorer</h3>
+              <p>Trace squares, rectangles &amp; L-shapes step-by-step.</p>
+            </div>
+            <div class="hub-card-foot">
+              <span>⭐ <span data-mod-stars="m6">0</span> stars</span>
+              <span>Open →</span>
+            </div>
+          </button>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           MODULE 1: TIMES TABLES & MEMORY LAB
+           ===================================================== -->
+      <section id="screen-m1" class="screen">
+        <div class="subtabs" id="m1-tabs">
+          <button class="subtab-btn active" data-sub="m1-play">Practice</button>
+          <button class="subtab-btn" data-sub="m1-lab">Memory Lab</button>
+          <button class="subtab-btn" data-sub="m1-table">12×12 Table</button>
+          <button class="subtab-btn" data-sub="m1-stats">Stats</button>
+        </div>
+
+        <!-- M1 Tab 1: Practice -->
+        <div id="m1-play" class="subview active">
+          <div class="card" id="m1-setup-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <span class="section-title" style="margin:0;">Select Tables</span>
+              <div style="display:flex;gap:5px;">
+                <button class="btn btn-secondary btn-sm" id="m1-sel-9">9× Focus</button>
+                <button class="btn btn-secondary btn-sm" id="m1-sel-all">All</button>
+              </div>
+            </div>
+            <div class="pill-row" id="m1-table-pills" style="margin-bottom:10px;"></div>
+
+            <div class="section-title">Quiz Mode</div>
+            <div class="pill-row" id="m1-mode-pills">
+              <button class="chip-btn active" data-mode="endless">Endless</button>
+              <button class="chip-btn" data-mode="q20">20 Qs</button>
+              <button class="chip-btn" data-mode="sprint">60s Sprint</button>
+              <button class="chip-btn" data-mode="missed">Missed Facts</button>
+            </div>
+          </div>
+
+          <div class="card" style="display:flex;flex-direction:column;gap:8px;">
+            <div class="m1-stats-bar">
+              <div class="m1-stat-pill"><div class="m1-stat-lbl">Score</div><div class="m1-stat-val" id="m1-score">0</div></div>
+              <div class="m1-stat-pill"><div class="m1-stat-lbl">Streak</div><div class="m1-stat-val" id="m1-streak">0 🔥</div></div>
+              <div class="m1-stat-pill"><div class="m1-stat-lbl" id="m1-meta-lbl">Mode</div><div class="m1-stat-val" id="m1-meta-val">∞</div></div>
+            </div>
+
+            <div class="eq-stage">
+              <span class="comeback-badge" id="m1-comeback-badge">🔁 Memory Check</span>
+              <div class="eq-big">
+                <span id="m1-eq-txt">7 × 8 =</span>
+                <span class="answer-slot active-slot" id="m1-ans-slot">?</span>
+              </div>
+              <button class="btn btn-secondary btn-sm" id="m1-inspect-cur" style="margin-top:4px;">🧠 Visual Hint / Coach</button>
+            </div>
+
+            <div id="m1-fb" class="feedback-box"></div>
+            <div class="keypad" id="m1-keypad"></div>
+          </div>
+        </div>
+
+        <!-- M1 Tab 2: Memory Lab -->
+        <div id="m1-lab" class="subview">
+          <div class="card" style="display:flex;flex-direction:column;gap:10px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span class="section-title" style="margin:0;">Constructivist Memory Lab</span>
+              <button class="btn btn-primary btn-sm" id="m1-drill-missed">Practice Missed</button>
+            </div>
+            <p style="font-size:0.8rem;color:var(--text-muted);">
+              Missed facts appear here. Tap any fact to rebuild it visually, add your own mnemonic, and rescue it with 3 correct recalls.
+            </p>
+            <div id="m1-lab-list" style="display:flex;flex-direction:column;gap:8px;"></div>
+          </div>
+        </div>
+
+        <!-- M1 Tab 3: Interactive 12x12 Table -->
+        <div id="m1-table" class="subview">
+          <div class="card" style="display:flex;flex-direction:column;gap:10px;">
+            <div class="switch-row">
+              <div>
+                <div class="section-title" style="margin:0;">12×12 Table Checker</div>
+                <div style="font-size:0.74rem;color:var(--text-muted);">Tap any cell to inspect visual bonds &amp; mnemonics</div>
+              </div>
+              <div style="display:flex;align-items:center;gap:6px;font-size:0.74rem;font-weight:800;">
+                <span>Hide Answers</span>
+                <label class="switch"><input type="checkbox" id="m1-hide-tbl" /><span class="slider"></span></label>
+              </div>
+            </div>
+            <div class="table-scroll">
+              <div class="mult-grid" id="m1-table-grid"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- M1 Tab 4: Stats & Mastery Heatmap -->
+        <div id="m1-stats" class="subview">
+          <div class="card" style="display:flex;flex-direction:column;gap:10px;">
+            <div class="m1-stats-bar">
+              <div class="m1-stat-pill"><div class="m1-stat-lbl">Answered</div><div class="m1-stat-val" id="m1-st-tot">0</div></div>
+              <div class="m1-stat-pill"><div class="m1-stat-lbl">Accuracy</div><div class="m1-stat-val" id="m1-st-acc">0%</div></div>
+              <div class="m1-stat-pill"><div class="m1-stat-lbl">Best Streak</div><div class="m1-stat-val" id="m1-st-str">0</div></div>
+            </div>
+
+            <div>
+              <div class="section-title">12×12 Mastery Heatmap (Tap to Coach)</div>
+              <div class="table-scroll">
+                <div class="mult-grid" id="m1-heatmap"></div>
+              </div>
+            </div>
+
+            <button class="btn btn-secondary btn-sm" id="m1-reset-stats">Reset Times Table Stats</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           MODULE 2: DIVISION BONDS (12X + RESIDUAL -> DECIMALS)
+           ===================================================== -->
+      <section id="screen-m2" class="screen">
+        <div class="subtabs" id="m2-tabs">
+          <button class="subtab-btn active" data-sub="m2-lab">12X + Residual</button>
+          <button class="subtab-btn" data-sub="m2-exp">Residual → Decimal</button>
+          <button class="subtab-btn" data-sub="m2-fam">Fact Families &amp; ÷10s</button>
+        </div>
+
+        <!-- M2 Tab 1: 12X + Residual Lab -->
+        <div id="m2-lab" class="subview active">
+          <div class="card">
+            <div class="section-title">Divisor &amp; Difficulty</div>
+            <div class="pill-row" id="m2-divisors" style="margin-bottom:8px;">
+              <button class="chip-btn active" data-d="12">÷12</button>
+              <button class="chip-btn" data-d="4">÷4</button>
+              <button class="chip-btn" data-d="5">÷5</button>
+              <button class="chip-btn" data-d="10">÷10</button>
+              <button class="chip-btn" data-d="8">÷8</button>
+              <button class="chip-btn" data-d="mix">Mixed</button>
+            </div>
+            <div class="switch-row" id="m2-friendly-row">
+              <span style="font-size:0.78rem;font-weight:700;">Friendly Decimals (r = 0, 3, 6, 9)</span>
+              <label class="switch"><input type="checkbox" id="m2-friendly" checked /><span class="slider"></span></label>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <span class="section-title" style="margin:0;" id="m2-step-lbl">Step 1: Build Groups</span>
+              <button class="btn btn-secondary btn-sm" id="m2-new-q">New Problem</button>
+            </div>
+
+            <!-- Visual Bond Tree -->
+            <div class="bond-tree">
+              <div class="bond-top" id="m2-target-eq">51 ÷ 12</div>
+              <div class="bond-branches">
+                <div class="bond-bubble active" id="m2-b1">
+                  <div class="b-lbl">Multiple Bond</div>
+                  <div class="b-val" id="m2-b1-val">12 × 0 = 0</div>
+                </div>
+                <div class="bond-bubble" id="m2-b2">
+                  <div class="b-lbl">+ Residual</div>
+                  <div class="b-val" id="m2-b2-val">?</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Visual Unit Bar -->
+            <div class="unit-bar-wrap">
+              <div class="blocks-track" id="m2-blocks"></div>
+              <div style="font-size:0.78rem;font-weight:700;color:var(--text-muted);" id="m2-gap-txt">Remaining gap: 51</div>
+            </div>
+
+            <!-- Step 1 Controls -->
+            <div id="m2-s1-ctrl" style="margin-top:10px;display:flex;flex-direction:column;gap:8px;">
+              <div style="display:flex;gap:8px;">
+                <button class="btn btn-secondary" style="flex:1;" id="m2-rem-grp">− Remove</button>
+                <button class="btn btn-primary" style="flex:1;" id="m2-add-grp">+ Add a 12</button>
+              </div>
+              <button class="btn btn-emerald btn-block" id="m2-lock-grp">Lock Groups →</button>
+            </div>
+
+            <!-- Step 2 Controls (Find Residual) -->
+            <div id="m2-s2-ctrl" style="display:none;margin-top:10px;flex-direction:column;gap:8px;">
+              <div style="text-align:center;font-weight:900;font-size:1.15rem;">
+                <span id="m2-s2-prompt">51 = 48 +</span>
+                <span class="answer-slot active-slot" id="m2-s2-slot">?</span>
+              </div>
+              <div class="keypad" id="m2-s2-keypad"></div>
+            </div>
+
+            <!-- Step 3 Controls (Residual -> Decimal) -->
+            <div id="m2-s3-ctrl" style="display:none;margin-top:10px;flex-direction:column;gap:8px;">
+              <div style="font-size:0.82rem;font-weight:800;text-align:center;" id="m2-s3-bridge"></div>
+              <div class="seg-bar" id="m2-s3-bar"></div>
+              <div style="text-align:center;font-weight:900;font-size:1.1rem;" id="m2-s3-ask"></div>
+              <div class="dec-tiles" id="m2-s3-tiles"></div>
+            </div>
+
+            <div id="m2-fb" class="feedback-box" style="margin-top:10px;"></div>
+            <button class="btn btn-primary btn-block" id="m2-next-btn" style="display:none;margin-top:10px;">Next Division Problem →</button>
+          </div>
+        </div>
+
+        <!-- M2 Tab 2: Residual -> Decimal Explorer -->
+        <div id="m2-exp" class="subview">
+          <div class="card">
+            <div class="section-title">Interactive 12ths Residual Explorer</div>
+            <p style="font-size:0.8rem;color:var(--text-muted);margin-bottom:10px;">Slide or tap to see how a remainder out of 12 becomes a fraction and a decimal!</p>
+
+            <div style="display:flex;align-items:center;justify-content:center;gap:16px;margin-bottom:10px;">
+              <svg id="m2-clock-svg" width="110" height="110" viewBox="0 0 100 100"></svg>
+              <div>
+                <div style="font-size:1.6rem;font-weight:900;color:var(--primary);" id="m2-exp-frac">3 / 12</div>
+                <div style="font-size:0.95rem;font-weight:800;color:var(--emerald);" id="m2-exp-simp">= 1/4</div>
+                <div style="font-size:1.25rem;font-weight:900;margin-top:2px;" id="m2-exp-dec">= 0.25</div>
+              </div>
+            </div>
+
+            <div class="seg-bar" id="m2-exp-bar" style="grid-template-columns:repeat(12,1fr);"></div>
+            <input type="range" id="m2-exp-slider" min="0" max="12" value="3" style="width:100%;margin:8px 0;accent-color:var(--primary);" />
+
+            <div class="feedback-box info show" id="m2-exp-anchor">3 out of 12 = a quarter of a dozen = 0.25!</div>
+          </div>
+        </div>
+
+        <!-- M2 Tab 3: Fact Families & Dividing 10s -->
+        <div id="m2-fam" class="subview">
+          <div class="pill-row" id="m2-fam-mode">
+            <button class="chip-btn active" data-fm="tri">Fact Family Triangle</button>
+            <button class="chip-btn" data-fm="div10">Dividing 10s</button>
+          </div>
+
+          <div id="m2-tri-view" class="card" style="display:flex;flex-direction:column;gap:10px;">
+            <div class="tri-wrap">
+              <div class="tri-top" id="m2-tri-top">84</div>
+              <div class="tri-bot"><span id="m2-tri-a">7</span><span>× / ÷</span><span id="m2-tri-b">12</span></div>
+            </div>
+            <div id="m2-tri-rows" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"></div>
+            <div id="m2-tri-fb" class="feedback-box"></div>
+            <div class="keypad" id="m2-tri-keypad"></div>
+          </div>
+
+          <div id="m2-div10-view" class="card" style="display:none;flex-direction:column;gap:10px;">
+            <div class="section-title">Dividing Multiples of 10</div>
+            <div class="eq-stage">
+              <div class="eq-big">
+                <span id="m2-d10-eq">240 ÷ 10 =</span>
+                <span class="answer-slot active-slot" id="m2-d10-slot">?</span>
+              </div>
+              <div style="font-size:0.8rem;color:var(--text-muted);font-weight:700;" id="m2-d10-hint"></div>
+            </div>
+            <div id="m2-d10-fb" class="feedback-box"></div>
+            <div class="keypad" id="m2-d10-keypad"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           MODULE 3: KILOMETRES & METRES TRACK
+           ===================================================== -->
+      <section id="screen-m3" class="screen">
+        <div class="subtabs" id="m3-tabs">
+          <button class="subtab-btn active" data-sub="m3-exp">Track Explorer</button>
+          <button class="subtab-btn" data-sub="m3-place">Place on Track</button>
+          <button class="subtab-btn" data-sub="m3-conv">Convert km ↔ m</button>
+        </div>
+
+        <!-- M3 Tab 1: Track Explorer -->
+        <div id="m3-exp" class="subview active">
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:6px;">
+              <span class="section-title" style="margin:0;">0 – 3 km Interactive Track</span>
+              <div class="pill-row" id="m3-step-pills">
+                <button class="chip-btn active" data-step="100" style="min-height:30px;padding:3px 9px;font-size:0.74rem;">100m</button>
+                <button class="chip-btn" data-step="50" style="min-height:30px;padding:3px 9px;font-size:0.74rem;">50m</button>
+                <button class="chip-btn" data-step="10" style="min-height:30px;padding:3px 9px;font-size:0.74rem;">10m</button>
+              </div>
+            </div>
+
+            <div class="road-signs">
+              <div class="road-sign">
+                <div class="road-sign-lbl">Metres (m)</div>
+                <div class="road-sign-val" id="m3-exp-m">1,400 m</div>
+              </div>
+              <div class="road-sign km-sign">
+                <div class="road-sign-lbl">Kilometres (km)</div>
+                <div class="road-sign-val" id="m3-exp-km">1.4 km</div>
+              </div>
+            </div>
+
+            <div class="track-outer" id="m3-exp-track-outer">
+              <div class="track-inner" id="m3-exp-track">
+                <div class="track-fill" id="m3-exp-fill"></div>
+                <div class="track-ticks" id="m3-exp-ticks"></div>
+                <div class="track-runner" id="m3-exp-runner">
+                  <span class="runner-badge" id="m3-exp-badge">1.4 km</span>
+                  🏃
+                </div>
+              </div>
+            </div>
+            <input type="range" class="track-range" id="m3-exp-range" min="0" max="3000" step="100" value="1400" />
+
+            <div class="fine-btns" id="m3-exp-fine">
+              <button class="btn btn-secondary btn-sm" data-delta="-100">−100m</button>
+              <button class="btn btn-secondary btn-sm" data-delta="-50">−50m</button>
+              <button class="btn btn-secondary btn-sm" data-delta="50">+50m</button>
+              <button class="btn btn-secondary btn-sm" data-delta="100">+100m</button>
+            </div>
+
+            <div class="km-bond-bar" id="m3-exp-bond-bar"></div>
+            <div class="feedback-box info show" id="m3-exp-bond-txt" style="margin-top:8px;"></div>
+          </div>
+        </div>
+
+        <!-- M3 Tab 2: Place on Track Challenge -->
+        <div id="m3-place" class="subview">
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <span class="section-title" style="margin:0;">Place the Runner!</span>
+              <button class="btn btn-secondary btn-sm" id="m3-pl-new">New Target</button>
+            </div>
+
+            <div style="text-align:center;font-size:1.25rem;font-weight:900;color:var(--primary);margin-bottom:10px;" id="m3-pl-prompt">
+              Move the runner to 1.6 km
+            </div>
+
+            <div class="track-outer" id="m3-pl-track-outer">
+              <div class="track-inner" id="m3-pl-track">
+                <div class="track-fill" id="m3-pl-fill"></div>
+                <div class="track-ticks" id="m3-pl-ticks"></div>
+                <div class="track-target-pin" id="m3-pl-target-pin"></div>
+                <div class="track-runner" id="m3-pl-runner">
+                  <span class="runner-badge" id="m3-pl-badge">0 m</span>
+                  🏃
+                </div>
+              </div>
+            </div>
+            <input type="range" class="track-range" id="m3-pl-range" min="0" max="3000" step="50" value="0" />
+
+            <div class="fine-btns" id="m3-pl-fine">
+              <button class="btn btn-secondary btn-sm" data-delta="-100">−100m</button>
+              <button class="btn btn-secondary btn-sm" data-delta="-50">−50m</button>
+              <button class="btn btn-secondary btn-sm" data-delta="50">+50m</button>
+              <button class="btn btn-secondary btn-sm" data-delta="100">+100m</button>
+            </div>
+
+            <div id="m3-pl-fb" class="feedback-box" style="margin-top:10px;"></div>
+            <button class="btn btn-primary btn-block" id="m3-pl-check" style="margin-top:10px;">Check Position</button>
+          </div>
+        </div>
+
+        <!-- M3 Tab 3: Convert km <-> m -->
+        <div id="m3-conv" class="subview">
+          <div class="pill-row" id="m3-c-modes">
+            <button class="chip-btn active" data-cm="mix">Mixed</button>
+            <button class="chip-btn" data-cm="km2m">km → m</button>
+            <button class="chip-btn" data-cm="m2km">m → km</button>
+          </div>
+
+          <div class="card" style="display:flex;flex-direction:column;gap:8px;">
+            <div class="eq-stage" style="min-height:84px;padding:12px;">
+              <div class="eq-big" style="font-size:1.5rem;flex-wrap:wrap;justify-content:center;">
+                <span id="m3-c-text">1.6 km =</span>
+                <span class="answer-slot active-slot" id="m3-c-slot">?</span>
+                <span id="m3-c-unit">m</span>
+              </div>
+            </div>
+
+            <div class="track-outer" style="padding:22px 12px 22px;">
+              <div class="track-inner" id="m3-c-track">
+                <div class="track-fill smooth" id="m3-c-fill"></div>
+                <div class="track-ticks" id="m3-c-ticks"></div>
+                <div class="track-runner smooth" id="m3-c-runner" style="width:24px;height:24px;font-size:0.78rem;">
+                  <span class="runner-badge" id="m3-c-badge" style="display:none;"></span>
+                  🏃
+                </div>
+              </div>
+            </div>
+
+            <button class="btn btn-secondary btn-sm" id="m3-c-hint-btn">💡 Show on Track</button>
+            <div id="m3-c-hint" class="feedback-box info"></div>
+            <div id="m3-c-fb" class="feedback-box"></div>
+            <div class="keypad" id="m3-c-keypad"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           MODULE 4: UK MONEY DECIMALS LAB (£ & p)
+           ===================================================== -->
+      <section id="screen-m4" class="screen">
+        <div class="subtabs" id="m4-tabs">
+          <button class="subtab-btn active" data-sub="m4-lab">Coin Lab</button>
+          <button class="subtab-btn" data-sub="m4-p2l">p → £</button>
+          <button class="subtab-btn" data-sub="m4-l2p">£ → p</button>
+          <button class="subtab-btn" data-sub="m4-build">Coin Builder</button>
+        </div>
+
+        <!-- M4 Tab 1: Coin Lab (Explore) -->
+        <div id="m4-lab" class="subview active">
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <span class="section-title" style="margin:0;">Quick Demos</span>
+              <button class="btn btn-secondary btn-sm" id="m4-lab-clear">Clear Mat</button>
+            </div>
+            <div class="pill-row" id="m4-presets" style="margin-bottom:10px;">
+              <button class="chip-btn" data-p="137">137p → £1.37</button>
+              <button class="chip-btn" data-p="205">205p → £2.05</button>
+              <button class="chip-btn" data-p="84">84p → £0.84</button>
+              <button class="chip-btn" data-p="350">350p → £3.50</button>
+              <button class="chip-btn" data-p="9">9p → £0.09</button>
+            </div>
+
+            <div class="money-mat" id="m4-lab-mat">
+              <div class="money-mat-empty">Tap coins below to drop them on the mat! (Tap a coin to remove it)</div>
+            </div>
+
+            <button class="btn btn-amber btn-sm btn-block" id="m4-trade-btn" style="display:none;margin-top:8px;">
+              ✨ Trade 100p for £1
+            </button>
+
+            <div class="readout-grid">
+              <div class="readout-box"><div class="readout-lbl">Total in Pence</div><div class="readout-val" id="m4-lab-p">0p</div></div>
+              <div class="readout-box"><div class="readout-lbl">Total in Pounds</div><div class="readout-val" style="color:var(--purple);" id="m4-lab-l">£0.00</div></div>
+            </div>
+
+            <div class="money-pv-grid">
+              <div class="money-pv-box"><div class="money-pv-lbl">£1s (Ones)</div><div class="money-pv-num" id="m4-pv-ones">0</div></div>
+              <div style="font-size:1.5rem;font-weight:900;">.</div>
+              <div class="money-pv-box"><div class="money-pv-lbl">10p (Tenths)</div><div class="money-pv-num" id="m4-pv-tens">0</div></div>
+              <div class="money-pv-box"><div class="money-pv-lbl">1p (Hundredths)</div><div class="money-pv-num" id="m4-pv-hund">0</div></div>
+            </div>
+
+            <div class="feedback-box info show" id="m4-lab-break" style="margin-top:8px;">
+              0p = £0.00 (0/100 of £1)
+            </div>
+
+            <div class="coin-picker" id="m4-lab-picker"></div>
+          </div>
+        </div>
+
+        <!-- M4 Tab 2: Pence -> Pounds (p -> £) -->
+        <div id="m4-p2l" class="subview">
+          <div class="card" style="display:flex;flex-direction:column;gap:8px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span class="section-title" style="margin:0;">Pence → Pounds</span>
+              <button class="btn btn-amber btn-sm" id="m4-p2l-group-btn">✨ Group 100p → £1</button>
+            </div>
+            <div style="text-align:center;font-size:1.25rem;font-weight:900;color:var(--purple);" id="m4-p2l-prompt">
+              Write 137 pence in pounds (£)
+            </div>
+            <div class="money-mat" id="m4-p2l-mat" style="min-height:92px;"></div>
+            <div style="text-align:center;font-weight:900;font-size:1.3rem;">
+              £ <span class="answer-slot active-slot" id="m4-p2l-slot">?</span>
+            </div>
+            <div id="m4-p2l-fb" class="feedback-box"></div>
+            <div class="keypad" id="m4-p2l-keypad"></div>
+          </div>
+        </div>
+
+        <!-- M4 Tab 3: Pounds -> Pence (£ -> p) -->
+        <div id="m4-l2p" class="subview">
+          <div class="card" style="display:flex;flex-direction:column;gap:8px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span class="section-title" style="margin:0;">Pounds → Pence</span>
+              <button class="btn btn-amber btn-sm" id="m4-l2p-split-btn">💥 Split £1 → 100p</button>
+            </div>
+            <div style="text-align:center;font-size:1.25rem;font-weight:900;color:var(--purple);" id="m4-l2p-prompt">
+              Write £1.37 in pence (p)
+            </div>
+            <div class="money-mat" id="m4-l2p-mat" style="min-height:92px;"></div>
+            <div style="text-align:center;font-weight:900;font-size:1.3rem;">
+              <span class="answer-slot active-slot" id="m4-l2p-slot">?</span> p
+            </div>
+            <div id="m4-l2p-fb" class="feedback-box"></div>
+            <div class="keypad" id="m4-l2p-keypad"></div>
+          </div>
+        </div>
+
+        <!-- M4 Tab 4: Coin Builder Game -->
+        <div id="m4-build" class="subview">
+          <div class="card" style="display:flex;flex-direction:column;gap:8px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span class="section-title" style="margin:0;">Make the Amount!</span>
+              <div style="display:flex;align-items:center;gap:6px;font-size:0.74rem;font-weight:700;">
+                <span>Show Total</span>
+                <label class="switch"><input type="checkbox" id="m4-b-show-tot" checked /><span class="slider"></span></label>
+              </div>
+            </div>
+            <div style="text-align:center;font-size:1.35rem;font-weight:900;color:var(--purple);" id="m4-b-prompt">
+              Build £1.37 with coins!
+            </div>
+            <div class="money-mat" id="m4-b-mat" style="min-height:96px;"></div>
+            <div style="text-align:center;font-size:0.84rem;font-weight:800;color:var(--text-muted);" id="m4-b-tot-lbl">
+              In tray: 0p (£0.00)
+            </div>
+            <div id="m4-b-fb" class="feedback-box"></div>
+            <div style="display:flex;gap:8px;">
+              <button class="btn btn-secondary" style="flex:1;" id="m4-b-clear">Clear</button>
+              <button class="btn btn-primary" style="flex:2;" id="m4-b-check">Check Tray</button>
+            </div>
+            <div class="coin-picker" id="m4-b-picker"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           MODULE 5: GRID METHOD MULTIPLICATION (WEEK 3)
+           ===================================================== -->
+      <section id="screen-m5" class="screen">
+        <div class="card" style="display:flex;flex-direction:column;gap:8px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="section-title" style="margin:0;">2-Digit × 1-Digit Grid Method</span>
+            <button class="btn btn-secondary btn-sm" id="m5-new">New</button>
+          </div>
+          <div style="text-align:center;font-size:1.55rem;font-weight:900;color:var(--amber-text);" id="m5-title">34 × 6</div>
+          <div style="font-size:0.78rem;font-weight:700;color:var(--text-muted);text-align:center;" id="m5-tip">Tap a box to fill Tens × Ones, then add them!</div>
+
+          <div class="area-grid">
+            <div class="area-hdr" style="background:var(--primary);color:#fff;">×</div>
+            <div class="area-hdr" id="m5-tens-hdr">30</div>
+            <div class="area-hdr" id="m5-ones-hdr">4</div>
+            <div class="area-hdr" id="m5-mult-hdr">6</div>
+            <div class="area-box active-slot" id="m5-box1">
+              <span class="mini-eq" id="m5-b1-eq">30 × 6</span>
+              <span class="box-val" id="m5-b1-val">?</span>
+            </div>
+            <div class="area-box ones-box" id="m5-box2">
+              <span class="mini-eq" id="m5-b2-eq">4 × 6</span>
+              <span class="box-val" id="m5-b2-val">?</span>
+            </div>
+          </div>
+
+          <div style="text-align:center;font-weight:900;font-size:1.1rem;display:flex;align-items:center;justify-content:center;gap:6px;">
+            <span>Total =</span>
+            <span class="answer-slot" id="m5-total-slot">?</span>
+          </div>
+
+          <div id="m5-fb" class="feedback-box"></div>
+          <div class="keypad" id="m5-keypad"></div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           MODULE 6: PERIMETER EXPLORER (WEEK 5)
+           ===================================================== -->
+      <section id="screen-m6" class="screen">
+        <div class="pill-row" id="m6-modes">
+          <button class="chip-btn active" data-pm="rect">Squares &amp; Rectangles</button>
+          <button class="chip-btn" data-pm="lshape">L-Shapes</button>
+        </div>
+
+        <div class="card" style="display:flex;flex-direction:column;gap:8px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="section-title" style="margin:0;">Find the Perimeter</span>
+            <button class="btn btn-secondary btn-sm" id="m6-trace-btn">✨ Trace Sides</button>
+          </div>
+
+          <div class="svg-stage">
+            <svg id="m6-svg" class="perim-svg" viewBox="0 0 260 180"></svg>
+            <div id="m6-trace-txt" style="font-size:0.84rem;font-weight:800;color:var(--amber-text);min-height:20px;margin-top:4px;"></div>
+          </div>
+
+          <div style="text-align:center;font-weight:900;font-size:1.15rem;">
+            Perimeter = <span class="answer-slot active-slot" id="m6-slot">?</span> <span id="m6-unit">cm</span>
+          </div>
+
+          <div id="m6-fb" class="feedback-box"></div>
+          <div class="keypad" id="m6-keypad"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- CONSTRUCTIVIST COACH MODAL (MODULE 1) -->
+  <div class="modal-backdrop" id="coach-modal">
+    <div class="coach-drawer">
+      <div class="drawer-hdr">
+        <div>
+          <h3 id="coach-title" style="font-size:1rem;font-weight:900;">Build &amp; Remember: 7 × 8</h3>
+          <div id="coach-sub" style="font-size:0.75rem;color:var(--text-muted);">Break it apart, attach a hook, lock it in</div>
+        </div>
+        <button class="icon-btn" id="coach-close">✕</button>
+      </div>
+      <div class="drawer-body">
+        <div class="step-card">
+          <div class="section-title">1. Visual Decomposition</div>
+          <div class="pill-row" id="coach-strats" style="margin-bottom:6px;"></div>
+          <div class="dot-grid" id="coach-dots"></div>
+          <div id="coach-bridge" style="text-align:center;font-weight:800;font-size:0.9rem;margin-top:6px;"></div>
+        </div>
+        <div class="step-card">
+          <div class="section-title">2. Mnemonic Memory Hook</div>
+          <div id="coach-custom-show" class="feedback-box info" style="margin-bottom:6px;"></div>
+          <div id="coach-builtin" style="font-size:0.88rem;line-height:1.4;margin-bottom:8px;"></div>
+          <textarea id="coach-hook-in" class="hook-input" rows="2" placeholder="Write your own memory trick or rhyme..."></textarea>
+          <button class="btn btn-secondary btn-sm btn-block" id="coach-save-hook" style="margin-top:6px;">★ Save My Mnemonic</button>
+        </div>
+        <div class="step-card" id="coach-lockin-card">
+          <div class="section-title">3. Active Lock-In</div>
+          <div style="text-align:center;font-weight:900;font-size:1.15rem;margin-bottom:6px;">
+            <span id="coach-lock-eq"></span>
+            <span class="answer-slot active-slot" id="coach-lock-val">?</span>
+          </div>
+          <div id="coach-lock-msg" style="text-align:center;font-size:0.8rem;font-weight:700;min-height:18px;"></div>
+          <div class="mini-keypad" id="coach-mini-kp">
+            <button class="mini-key" data-k="1">1</button><button class="mini-key" data-k="2">2</button><button class="mini-key" data-k="3">3</button>
+            <button class="mini-key" data-k="4">4</button><button class="mini-key" data-k="5">5</button><button class="mini-key" data-k="back">⌫</button>
+            <button class="mini-key" data-k="6">6</button><button class="mini-key" data-k="7">7</button><button class="mini-key" data-k="8">8</button>
+            <button class="mini-key" data-k="9">9</button><button class="mini-key" data-k="0">0</button><button class="mini-key" data-k="clear">C</button>
+          </div>
+          <button class="btn btn-emerald btn-block" id="coach-continue" disabled>Enter answer above to continue</button>
+        </div>
+        <button class="btn btn-primary btn-block" id="coach-done-btn" style="display:none;">Done Exploring</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =========================================
+         CORE UTILITIES & PERSISTENCE
+         ========================================= */
+      const STORE_KEY = 'y4_maths_hub_v1';
+      const THEME_KEY = 'y4_maths_theme_v1';
+
+      function defaultStore() {
+        return {
+          stars: { m1: 0, m2: 0, m3: 0, m4: 0, m5: 0, m6: 0 },
+          m1: {
+            stats: { total: 0, correct: 0, bestStreak: 0 },
+            facts: {},
+            customMnemonics: {}
+          }
+        };
+      }
+
+      function loadStore() {
+        try {
+          const raw = localStorage.getItem(STORE_KEY);
+          if (!raw) return defaultStore();
+          const p = JSON.parse(raw);
+          const d = defaultStore();
+          return {
+            stars: { ...d.stars, ...(p.stars || {}) },
+            m1: {
+              stats: { ...d.m1.stats, ...(p.m1?.stats || {}) },
+              facts: p.m1?.facts || {},
+              customMnemonics: p.m1?.customMnemonics || {}
+            }
+          };
+        } catch (e) { return defaultStore(); }
+      }
+
+      let store = loadStore();
+      function saveStore() {
+        try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch (e) {}
+        refreshStarDisplays();
+      }
+
+      function addStar(modKey, count = 1) {
+        store.stars[modKey] = (store.stars[modKey] || 0) + count;
+        saveStore();
+      }
+
+      function refreshStarDisplays() {
+        const total = Object.values(store.stars).reduce((a, b) => a + b, 0);
+        document.getElementById('total-stars').textContent = total;
+        document.querySelectorAll('[data-mod-stars]').forEach(el => {
+          el.textContent = store.stars[el.dataset.modStars] || 0;
+        });
+      }
+
+      function gcd(a, b) { return b === 0 ? a : gcd(b, a % b); }
+      function randInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+
+      /* Reusable Touch Keypad Builder */
+      function buildKeypad(container, { decimal = false, submitText = 'Check Answer', onKey, onSubmit }) {
+        container.innerHTML = '';
+        const keys = ['1','2','3','4','5','6','7','8','9', decimal ? '.' : 'clear', '0', 'back'];
+        keys.forEach(k => {
+          const b = document.createElement('button');
+          b.className = 'key-btn' + ((k === 'clear' || k === 'back') ? ' util' : '');
+          b.textContent = k === 'clear' ? 'C' : (k === 'back' ? '⌫' : k);
+          b.addEventListener('click', () => onKey(k));
+          container.appendChild(b);
+        });
+        const sub = document.createElement('button');
+        sub.className = 'key-submit';
+        sub.textContent = submitText;
+        sub.addEventListener('click', onSubmit);
+        container.appendChild(sub);
+        return sub;
+      }
+
+      /* =========================================
+         THEME & NAVIGATION
+         ========================================= */
+      const elThemeBtn = document.getElementById('theme-toggle');
+      const elThemeMeta = document.getElementById('theme-color-meta');
+      function applyTheme(t) {
+        document.documentElement.setAttribute('data-theme', t);
+        elThemeMeta.setAttribute('content', t === 'dark' ? '#0b1120' : '#4f46e5');
+        elThemeBtn.textContent = t === 'dark' ? '☀️' : '🌙';
+      }
+      let curTheme = 'light';
+      try { curTheme = localStorage.getItem(THEME_KEY) || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch (e) {}
+      applyTheme(curTheme);
+      elThemeBtn.addEventListener('click', () => {
+        curTheme = curTheme === 'dark' ? 'light' : 'dark';
+        applyTheme(curTheme);
+        try { localStorage.setItem(THEME_KEY, curTheme); } catch (e) {}
+      });
+
+      const MOD_META = {
+        hub: { title: 'Year 4 Maths Hub', sub: 'Spring Constructivist Lab' },
+        m1: { title: 'Times Tables & Lab', sub: 'All Weeks · 9× Spotlight' },
+        m2: { title: 'Division Bonds', sub: '12X + Residual → Decimals' },
+        m3: { title: 'km & m Track', sub: 'Interactive Distance & Conversions' },
+        m4: { title: 'Money Decimals Lab', sub: 'UK Coins: Pounds (£) & Pence (p)' },
+        m5: { title: 'Grid Method', sub: '2-Digit × 1-Digit Area' },
+        m6: { title: 'Perimeter Explorer', sub: 'Trace Squares & L-Shapes' }
+      };
+
+      const btnBackHub = document.getElementById('btn-back-hub');
+      function openScreen(id) {
+        document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+        document.getElementById('screen-' + id).classList.add('active');
+        btnBackHub.classList.toggle('visible', id !== 'hub');
+        document.getElementById('header-title').textContent = MOD_META[id].title;
+        document.getElementById('header-sub').textContent = MOD_META[id].sub;
+        window.scrollTo(0, 0);
+
+        if (id === 'm1') { m1RenderTable(); m1RenderStats(); m1RenderLab(); }
+        if (id === 'm2') { m2UpdateExplorer(); }
+        if (id === 'm3') { m3ExpRender(); m3PlaceRender(); }
+        if (id === 'm4') { m4LabRender(); }
+      }
+
+      document.querySelectorAll('.hub-card').forEach(c => {
+        c.addEventListener('click', () => openScreen(c.dataset.open));
+      });
+      btnBackHub.addEventListener('click', () => {
+        m1StopTimers();
+        openScreen('hub');
+      });
+
+      /* Generic Sub-tab Switcher */
+      document.querySelectorAll('.subtabs').forEach(bar => {
+        bar.addEventListener('click', e => {
+          const btn = e.target.closest('.subtab-btn');
+          if (!btn) return;
+          bar.querySelectorAll('.subtab-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          const sec = bar.closest('.screen');
+          sec.querySelectorAll('.subview').forEach(v => v.classList.toggle('active', v.id === btn.dataset.sub));
+          if (btn.dataset.sub === 'm1-lab') m1RenderLab();
+          if (btn.dataset.sub === 'm1-table') m1RenderTable();
+          if (btn.dataset.sub === 'm1-stats') m1RenderStats();
+        });
+      });
+
+      /* =====================================================
+         MODULE 1: TIMES TABLES, MNEMONICS & MEMORY LAB
+         ===================================================== */
+      const CURATED_HOOKS = {
+        '6x6': '6 × 6 = 36 — Six times six is thirty-six, pick up sticks!',
+        '6x7': '6 × 7 = 42 — Think of 6 × 6 (36) + one more 6 = 42.',
+        '6x8': '6 × 8 = 48 — Six and eight went on a date, didn\'t come back till 48!',
+        '7x7': '7 × 7 = 49 — Seven times seven is forty-nine, looking fine!',
+        '7x8': '7 × 8 = 56 — Count in order: 5, 6, 7, 8 → 56 = 7 × 8!',
+        '8x8': '8 × 8 = 64 — I ate and I ate till I was sick on the floor: 8 × 8 is 64!',
+        '6x9': '6 × 9 = 54 — 9s trick: 6 − 1 = 5, and 5 + 4 = 9 → 54!',
+        '7x9': '7 × 9 = 63 — 9s trick: 7 − 1 = 6, and 6 + 3 = 9 → 63!',
+        '8x9': '8 × 9 = 72 — 9s trick: 8 − 1 = 7, and 7 + 2 = 9 → 72!',
+        '9x9': '9 × 9 = 81 — 9s trick: 9 − 1 = 8, and 8 + 1 = 9 → 81!',
+        '6x12': '6 × 12 = 72 — 6 × 10 (60) + 6 × 2 (12) = 72.',
+        '7x12': '7 × 12 = 84 — 7 × 10 (70) + 7 × 2 (14) = 84.',
+        '8x12': '8 × 12 = 96 — 8 × 10 (80) + 8 × 2 (16) = 96.',
+        '9x12': '9 × 12 = 108 — 10 × 12 (120) − 12 = 108!',
+        '12x12': '12 × 12 = 144 — A gross! 12 × 10 (120) + 12 × 2 (24) = 144.'
+      };
+
+      function factKey(a, b) {
+        return a <= b ? `${a}x${b}` : `${b}x${a}`;
+      }
+
+      function getFactData(a, b) {
+        const k = factKey(a, b);
+        if (!store.m1.facts[k]) {
+          store.m1.facts[k] = { ok: 0, miss: 0, rescueStreak: 0, needsRescue: false };
+        }
+        return store.m1.facts[k];
+      }
+
+      function getBuiltinHook(a, b) {
+        const k = factKey(a, b);
+        if (CURATED_HOOKS[k]) return CURATED_HOOKS[k];
+        if (a === 9 || b === 9) {
+          const other = a === 9 ? b : a;
+          const tens = other - 1;
+          const ones = 9 - tens;
+          if (other <= 10) return `9× Finger Trick: 1 less than ${other} is ${tens}, and ${tens} + ${ones} = 9 → ${a * b}!`;
+          return `×9 Shortcut: (${other} × 10) − ${other} = ${other * 10} − ${other} = ${a * b}.`;
+        }
+        if (a === 11 || b === 11) {
+          const other = a === 11 ? b : a;
+          if (other <= 9) return `×11 Twin Digits: ${other} × 11 = ${other}${other}!`;
+          return `×11 Split: (${other} × 10) + ${other} = ${other * 10} + ${other} = ${a * b}.`;
+        }
+        if (a === 12 || b === 12) {
+          const other = a === 12 ? b : a;
+          return `×12 Split into 10 + 2: (${other} × 10) + (${other} × 2) = ${other * 10} + ${other * 2} = ${a * b}.`;
+        }
+        if (a === 4 || b === 4) {
+          const other = a === 4 ? b : a;
+          return `×4 Double-Double: Double ${other} is ${other * 2}, double again is ${a * b}!`;
+        }
+        if (a === 5 || b === 5) {
+          const other = a === 5 ? b : a;
+          return `×5 Half of ×10: ${other} × 10 = ${other * 10}, half is ${a * b}!`;
+        }
+        return `Build from known facts: ${a} × ${b} = ${a * b}. Try splitting one factor into easier chunks!`;
+      }
+
+      const m1State = {
+        selected: new Set([2, 3, 4, 5, 6, 7, 8, 9, 12]),
+        mode: 'endless',
+        score: 0,
+        streak: 0,
+        qCount: 0,
+        timeLeft: 60,
+        timerId: null,
+        cur: { a: 7, b: 8, isComeback: false },
+        inp: '',
+        comebackQueue: [] // [{ a, b, dueIn }]
+      };
+
+      function m1StopTimers() {
+        if (m1State.timerId) {
+          clearInterval(m1State.timerId);
+          m1State.timerId = null;
+        }
+      }
+
+      function m1RenderPills() {
+        const wrap = document.getElementById('m1-table-pills');
+        wrap.innerHTML = '';
+        for (let n = 1; n <= 12; n++) {
+          const b = document.createElement('button');
+          b.className = 'chip-btn' + (m1State.selected.has(n) ? ' active' : '');
+          b.textContent = `${n}×`;
+          b.addEventListener('click', () => {
+            if (m1State.selected.has(n) && m1State.selected.size > 1) m1State.selected.delete(n);
+            else m1State.selected.add(n);
+            m1RenderPills();
+            m1NextQuestion();
+          });
+          wrap.appendChild(b);
+        }
+      }
+
+      document.getElementById('m1-sel-9').onclick = () => {
+        m1State.selected = new Set([9]);
+        m1RenderPills();
+        m1NextQuestion();
+      };
+      document.getElementById('m1-sel-all').onclick = () => {
+        m1State.selected = new Set([1,2,3,4,5,6,7,8,9,10,11,12]);
+        m1RenderPills();
+        m1NextQuestion();
+      };
+
+      document.getElementById('m1-mode-pills').addEventListener('click', e => {
+        const b = e.target.closest('.chip-btn');
+        if (!b) return;
+        document.querySelectorAll('#m1-mode-pills .chip-btn').forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        m1StartMode(b.dataset.mode);
+      });
+
+      function m1StartMode(mode) {
+        m1StopTimers();
+        m1State.mode = mode;
+        m1State.score = 0;
+        m1State.streak = 0;
+        m1State.qCount = 0;
+        m1State.timeLeft = 60;
+        m1State.comebackQueue = [];
+        document.getElementById('m1-fb').className = 'feedback-box';
+
+        if (mode === 'sprint') {
+          document.getElementById('m1-meta-lbl').textContent = 'Timer';
+          document.getElementById('m1-meta-val').textContent = '60s';
+          m1State.timerId = setInterval(() => {
+            m1State.timeLeft--;
+            document.getElementById('m1-meta-val').textContent = `${Math.max(0, m1State.timeLeft)}s`;
+            if (m1State.timeLeft <= 0) {
+              m1StopTimers();
+              const fb = document.getElementById('m1-fb');
+              fb.textContent = `⏱ Time's up! Sprint score: ${m1State.score} correct! Tap any mode to go again.`;
+              fb.className = 'feedback-box info show';
+            }
+          }, 1000);
+        } else if (mode === 'q20') {
+          document.getElementById('m1-meta-lbl').textContent = 'Question';
+          document.getElementById('m1-meta-val').textContent = '1 / 20';
+        } else if (mode === 'missed') {
+          document.getElementById('m1-meta-lbl').textContent = 'Focus';
+          document.getElementById('m1-meta-val').textContent = 'Missed';
+        } else {
+          document.getElementById('m1-meta-lbl').textContent = 'Mode';
+          document.getElementById('m1-meta-val').textContent = '∞';
+        }
+        m1UpdateHud();
+        m1NextQuestion();
+      }
+
+      function m1UpdateHud() {
+        document.getElementById('m1-score').textContent = m1State.score;
+        document.getElementById('m1-streak').textContent = `${m1State.streak} 🔥`;
+        if (m1State.mode === 'q20') {
+          document.getElementById('m1-meta-val').textContent = `${Math.min(20, m1State.qCount + 1)} / 20`;
+        }
+      }
+
+      function m1NextQuestion() {
+        m1State.inp = '';
+        document.getElementById('m1-ans-slot').textContent = '?';
+
+        // Decrement comeback timers & pick any due spaced-retrieval fact
+        m1State.comebackQueue.forEach(item => { item.dueIn--; });
+        const dueIdx = m1State.comebackQueue.findIndex(item => item.dueIn <= 0);
+        if (dueIdx !== -1) {
+          const item = m1State.comebackQueue.splice(dueIdx, 1)[0];
+          m1State.cur = { a: item.a, b: item.b, isComeback: true };
+        } else if (m1State.mode === 'missed') {
+          const missedKeys = Object.entries(store.m1.facts)
+            .filter(([, d]) => d.needsRescue || d.miss > 0)
+            .map(([k]) => k);
+          if (missedKeys.length) {
+            const pick = missedKeys[randInt(0, missedKeys.length - 1)].split('x').map(Number);
+            const swap = Math.random() < 0.5;
+            m1State.cur = { a: swap ? pick[1] : pick[0], b: swap ? pick[0] : pick[1], isComeback: true };
+          } else {
+            const arr = Array.from(m1State.selected);
+            m1State.cur = { a: arr[randInt(0, arr.length - 1)], b: randInt(2, 12), isComeback: false };
+          }
+        } else {
+          const arr = Array.from(m1State.selected);
+          const a = arr[randInt(0, arr.length - 1)];
+          const b = randInt(1, 12);
+          m1State.cur = Math.random() < 0.5 ? { a, b, isComeback: false } : { a: b, b: a, isComeback: false };
+        }
+
+        document.getElementById('m1-eq-txt').textContent = `${m1State.cur.a} × ${m1State.cur.b} =`;
+        document.getElementById('m1-comeback-badge').classList.toggle('show', m1State.cur.isComeback);
+      }
+
+      buildKeypad(document.getElementById('m1-keypad'), {
+        onKey: k => {
+          if (m1State.mode === 'sprint' && m1State.timeLeft <= 0) return;
+          if (k === 'clear') m1State.inp = '';
+          else if (k === 'back') m1State.inp = m1State.inp.slice(0, -1);
+          else if (m1State.inp.length < 3) m1State.inp += k;
+          document.getElementById('m1-ans-slot').textContent = m1State.inp || '?';
+        },
+        onSubmit: () => {
+          if (m1State.mode === 'sprint' && m1State.timeLeft <= 0) return;
+          if (!m1State.inp) return;
+          const { a, b } = m1State.cur;
+          const ans = a * b;
+          const guess = parseInt(m1State.inp, 10);
+          const fb = document.getElementById('m1-fb');
+          const fd = getFactData(a, b);
+          store.m1.stats.total++;
+
+          if (guess === ans) {
+            store.m1.stats.correct++;
+            fd.ok++;
+            if (fd.needsRescue) {
+              fd.rescueStreak = (fd.rescueStreak || 0) + 1;
+              if (fd.rescueStreak >= 3) fd.needsRescue = false;
+            }
+            m1State.score++;
+            m1State.streak++;
+            m1State.qCount++;
+            if (m1State.streak > store.m1.stats.bestStreak) store.m1.stats.bestStreak = m1State.streak;
+            addStar('m1', 1);
+
+            fb.textContent = m1State.cur.isComeback
+              ? `⭐ Memory Check nailed! ${a} × ${b} = ${ans}`
+              : `⭐ Correct! ${a} × ${b} = ${ans}`;
+            fb.className = 'feedback-box ok show';
+            m1UpdateHud();
+
+            if (m1State.mode === 'q20' && m1State.qCount >= 20) {
+              fb.textContent = `🏆 20-Question Set Complete! Score: ${m1State.score}/20`;
+              fb.className = 'feedback-box ok show';
+              m1State.qCount = 0;
+              m1State.score = 0;
+            }
+            setTimeout(() => { m1NextQuestion(); }, 650);
+          } else {
+            fd.miss++;
+            fd.needsRescue = true;
+            fd.rescueStreak = 0;
+            m1State.streak = 0;
+            saveStore();
+            m1UpdateHud();
+
+            // Queue spaced comeback 2–3 questions later
+            m1State.comebackQueue.push({ a, b, dueIn: randInt(2, 3) });
+
+            fb.textContent = `Not quite (${guess}). Let's build ${a} × ${b} together!`;
+            fb.className = 'feedback-box err show';
+            openCoach(a, b, { requireLockIn: true });
+          }
+        }
+      });
+
+      document.getElementById('m1-inspect-cur').onclick = () => {
+        openCoach(m1State.cur.a, m1State.cur.b, { requireLockIn: false });
+      };
+
+      /* Constructivist Build & Remember Coach Modal */
+      let coachState = { a: 7, b: 8, requireLockIn: false, stratIdx: 0, lockInp: '' };
+
+      function buildStrategies(a, b) {
+        const list = [];
+        // Split by 5s if a factor > 5
+        if (b > 5 && b <= 10) {
+          list.push({
+            name: 'Split by 5s',
+            mode: 'splitCols',
+            splitAt: 5,
+            bridge: `${a} × ${b} = (${a} × 5) + (${a} × ${b - 5}) = ${a * 5} + ${a * (b - 5)} = ${a * b}`,
+            lockEq: `${a * 5} + ${a * (b - 5)} =`
+          });
+        } else if (a > 5 && a <= 10) {
+          list.push({
+            name: 'Split by 5s',
+            mode: 'splitRows',
+            splitAt: 5,
+            bridge: `${a} × ${b} = (5 × ${b}) + (${a - 5} × ${b}) = ${5 * b} + ${(a - 5) * b} = ${a * b}`,
+            lockEq: `${5 * b} + ${(a - 5) * b} =`
+          });
+        }
+        // Split by 10s if >= 11
+        if (b >= 11) {
+          list.push({
+            name: 'Split 10 + Ones',
+            mode: 'splitCols',
+            splitAt: 10,
+            bridge: `${a} × ${b} = (${a} × 10) + (${a} × ${b - 10}) = ${a * 10} + ${a * (b - 10)} = ${a * b}`,
+            lockEq: `${a * 10} + ${a * (b - 10)} =`
+          });
+        } else if (a >= 11) {
+          list.push({
+            name: 'Split 10 + Ones',
+            mode: 'splitRows',
+            splitAt: 10,
+            bridge: `${a} × ${b} = (10 × ${b}) + (${a - 10} × ${b}) = ${10 * b} + ${(a - 10) * b} = ${a * b}`,
+            lockEq: `${10 * b} + ${(a - 10) * b} =`
+          });
+        }
+        // Half & Double if even
+        if (a % 2 === 0 && a >= 2) {
+          const half = a / 2;
+          list.push({
+            name: 'Half & Double',
+            mode: 'splitRows',
+            splitAt: half,
+            bridge: `${a} × ${b} = (${half} × ${b}) + (${half} × ${b}) = ${half * b} + ${half * b} = ${a * b}`,
+            lockEq: `${half * b} + ${half * b} =`
+          });
+        } else if (b % 2 === 0 && b >= 2) {
+          const half = b / 2;
+          list.push({
+            name: 'Half & Double',
+            mode: 'splitCols',
+            splitAt: half,
+            bridge: `${a} × ${b} = (${a} × ${half}) + (${a} × ${half}) = ${a * half} + ${a * half} = ${a * b}`,
+            lockEq: `${a * half} + ${a * half} =`
+          });
+        }
+        // Minus from x10 if factor is 9 or 8
+        if (b === 9 || b === 8) {
+          const diff = 10 - b;
+          list.push({
+            name: 'Minus from ×10',
+            mode: 'subCols',
+            totalCols: 10,
+            keepCols: b,
+            bridge: `${a} × ${b} = (${a} × 10) − (${a} × ${diff}) = ${a * 10} − ${a * diff} = ${a * b}`,
+            lockEq: `${a * 10} − ${a * diff} =`
+          });
+        }
+        // Fallback basic split
+        if (!list.length) {
+          const split = Math.max(1, Math.floor(b / 2));
+          list.push({
+            name: 'Split Array',
+            mode: 'splitCols',
+            splitAt: split,
+            bridge: `${a} × ${b} = (${a} × ${split}) + (${a} × ${b - split}) = ${a * split} + ${a * (b - split)} = ${a * b}`,
+            lockEq: `${a * split} + ${a * (b - split)} =`
+          });
+        }
+        return list;
+      }
+
+      function openCoach(a, b, { requireLockIn = false } = {}) {
+        coachState = { a, b, requireLockIn, stratIdx: 0, lockInp: '', strats: buildStrategies(a, b) };
+        document.getElementById('coach-title').textContent = `Build & Remember: ${a} × ${b}`;
+        document.getElementById('coach-sub').textContent = requireLockIn
+          ? 'Rebuild the answer to lock it into memory'
+          : 'Explore visual bonds & edit your mnemonic hook';
+
+        const k = factKey(a, b);
+        const custom = store.m1.customMnemonics[k] || '';
+        const customBox = document.getElementById('coach-custom-show');
+        if (custom) {
+          customBox.textContent = `★ Your Hook: ${custom}`;
+          customBox.classList.add('show');
+        } else {
+          customBox.classList.remove('show');
+        }
+        document.getElementById('coach-builtin').textContent = `💡 ${getBuiltinHook(a, b)}`;
+        document.getElementById('coach-hook-in').value = custom;
+
+        document.getElementById('coach-lockin-card').style.display = requireLockIn ? 'block' : 'none';
+        document.getElementById('coach-done-btn').style.display = requireLockIn ? 'none' : 'inline-flex';
+        document.getElementById('coach-close').style.display = requireLockIn ? 'none' : 'flex';
+        document.getElementById('coach-lock-val').textContent = '?';
+        document.getElementById('coach-lock-msg').textContent = '';
+        const contBtn = document.getElementById('coach-continue');
+        contBtn.disabled = true;
+        contBtn.textContent = 'Enter answer above to continue';
+
+        renderCoachStrategy();
+        document.getElementById('coach-modal').classList.add('open');
+      }
+
+      function renderCoachStrategy() {
+        const { a, b, strats, stratIdx } = coachState;
+        const st = strats[stratIdx];
+
+        const pills = document.getElementById('coach-strats');
+        pills.innerHTML = '';
+        strats.forEach((s, idx) => {
+          const btn = document.createElement('button');
+          btn.className = 'chip-btn' + (idx === stratIdx ? ' active' : '');
+          btn.textContent = s.name;
+          btn.onclick = () => { coachState.stratIdx = idx; renderCoachStrategy(); };
+          pills.appendChild(btn);
+        });
+
+        const grid = document.getElementById('coach-dots');
+        grid.innerHTML = '';
+        const cols = st.mode === 'subCols' ? st.totalCols : b;
+        grid.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
+        for (let r = 0; r < a; r++) {
+          for (let c = 0; c < cols; c++) {
+            const dot = document.createElement('div');
+            if (st.mode === 'subCols') {
+              dot.className = 'dot-cell ' + (c < st.keepCols ? 'dot-p1' : 'dot-sub');
+            } else if (st.mode === 'splitCols') {
+              dot.className = 'dot-cell ' + (c < st.splitAt ? 'dot-p1' : 'dot-p2');
+            } else {
+              dot.className = 'dot-cell ' + (r < st.splitAt ? 'dot-p1' : 'dot-p2');
+            }
+            grid.appendChild(dot);
+          }
+        }
+
+        document.getElementById('coach-bridge').textContent = st.bridge;
+        document.getElementById('coach-lock-eq').textContent = st.lockEq;
+      }
+
+      document.getElementById('coach-save-hook').onclick = () => {
+        const k = factKey(coachState.a, coachState.b);
+        const val = document.getElementById('coach-hook-in').value.trim();
+        const customBox = document.getElementById('coach-custom-show');
+        if (val) {
+          store.m1.customMnemonics[k] = val;
+          customBox.textContent = `★ Saved Hook: ${val}`;
+          customBox.classList.add('show');
+        } else {
+          delete store.m1.customMnemonics[k];
+          customBox.classList.remove('show');
+        }
+        saveStore();
+        m1RenderLab();
+      };
+
+      document.getElementById('coach-mini-kp').addEventListener('click', e => {
+        const b = e.target.closest('.mini-key');
+        if (!b) return;
+        const k = b.dataset.k;
+        if (k === 'clear') coachState.lockInp = '';
+        else if (k === 'back') coachState.lockInp = coachState.lockInp.slice(0, -1);
+        else if (coachState.lockInp.length < 3) coachState.lockInp += k;
+
+        document.getElementById('coach-lock-val').textContent = coachState.lockInp || '?';
+        const target = coachState.a * coachState.b;
+        const msg = document.getElementById('coach-lock-msg');
+        const cont = document.getElementById('coach-continue');
+        if (parseInt(coachState.lockInp, 10) === target) {
+          msg.textContent = `✅ Locked in! ${coachState.a} × ${coachState.b} = ${target}`;
+          msg.style.color = 'var(--emerald)';
+          cont.disabled = false;
+          cont.textContent = 'Continue Practice →';
+        } else {
+          msg.textContent = '';
+          cont.disabled = true;
+          cont.textContent = 'Enter answer above to continue';
+        }
+      });
+
+      function closeCoach(advanceQuestion) {
+        document.getElementById('coach-modal').classList.remove('open');
+        if (advanceQuestion) m1NextQuestion();
+      }
+      document.getElementById('coach-continue').onclick = () => closeCoach(true);
+      document.getElementById('coach-done-btn').onclick = () => closeCoach(false);
+      document.getElementById('coach-close').onclick = () => closeCoach(false);
+
+      /* M1 Tab 2: Memory Lab */
+      function m1RenderLab() {
+        const list = document.getElementById('m1-lab-list');
+        list.innerHTML = '';
+        const keys = new Set([
+          ...Object.keys(store.m1.facts),
+          ...Object.keys(store.m1.customMnemonics)
+        ]);
+
+        const entries = Array.from(keys).map(k => {
+          const [a, b] = k.split('x').map(Number);
+          const fd = store.m1.facts[k] || { ok: 0, miss: 0, rescueStreak: 0, needsRescue: false };
+          const hook = store.m1.customMnemonics[k] || '';
+          return { k, a, b, fd, hook };
+        }).filter(e => e.fd.miss > 0 || e.hook);
+
+        if (!entries.length) {
+          list.innerHTML = '<div class="feedback-box info show">No missed facts or saved hooks yet! Practice your tables or tap any cell in the 12×12 Table to add a memory hook.</div>';
+          return;
+        }
+
+        entries.sort((x, y) => Number(y.fd.needsRescue) - Number(x.fd.needsRescue));
+        entries.forEach(({ a, b, fd, hook }) => {
+          const row = document.createElement('div');
+          row.className = 'lab-item';
+          const status = fd.needsRescue
+            ? (fd.rescueStreak > 0 ? { cls: 'grow', txt: `Strengthening (${fd.rescueStreak}/3)` } : { cls: 'need', txt: 'Needs Building' })
+            : { cls: 'done', txt: hook ? '★ Hook Saved' : 'Rescued ✓' };
+          row.innerHTML = `
+            <div>
+              <div style="font-weight:900;font-size:0.98rem;">${a} × ${b} = ${a * b}</div>
+              <div style="font-size:0.74rem;color:var(--text-muted);">${hook ? '★ ' + hook : getBuiltinHook(a, b)}</div>
+            </div>
+            <span class="lab-tag ${status.cls}">${status.txt}</span>
+          `;
+          row.onclick = () => openCoach(a, b, { requireLockIn: false });
+          list.appendChild(row);
+        });
+      }
+
+      document.getElementById('m1-drill-missed').onclick = () => {
+        // Switch to Practice tab in Missed Facts mode
+        document.querySelectorAll('#m1-tabs .subtab-btn').forEach(b => b.classList.toggle('active', b.dataset.sub === 'm1-play'));
+        document.querySelectorAll('#screen-m1 .subview').forEach(v => v.classList.toggle('active', v.id === 'm1-play'));
+        document.querySelectorAll('#m1-mode-pills .chip-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === 'missed'));
+        m1StartMode('missed');
+      };
+
+      /* M1 Tab 3: Interactive 12x12 Table */
+      function m1RenderTable() {
+        const grid = document.getElementById('m1-table-grid');
+        const hide = document.getElementById('m1-hide-tbl').checked;
+        grid.innerHTML = '';
+        for (let r = 0; r <= 12; r++) {
+          for (let c = 0; c <= 12; c++) {
+            const cell = document.createElement('div');
+            if (r === 0 && c === 0) {
+              cell.className = 'mg-cell mg-hdr'; cell.textContent = '×';
+            } else if (r === 0 || c === 0) {
+              cell.className = 'mg-cell mg-hdr'; cell.textContent = r || c;
+            } else {
+              cell.className = 'mg-cell' + (hide ? ' mg-hidden' : '');
+              cell.textContent = r * c;
+              cell.onclick = () => {
+                if (hide && !cell.classList.contains('revealed')) {
+                  cell.classList.add('revealed');
+                } else {
+                  openCoach(r, c, { requireLockIn: false });
+                }
+              };
+            }
+            grid.appendChild(cell);
+          }
+        }
+      }
+      document.getElementById('m1-hide-tbl').onchange = m1RenderTable;
+
+      /* M1 Tab 4: Stats & Heatmap */
+      function m1RenderStats() {
+        const s = store.m1.stats;
+        document.getElementById('m1-st-tot').textContent = s.total;
+        document.getElementById('m1-st-acc').textContent = s.total ? `${Math.round((s.correct / s.total) * 100)}%` : '0%';
+        document.getElementById('m1-st-str').textContent = s.bestStreak;
+
+        const hm = document.getElementById('m1-heatmap');
+        hm.innerHTML = '';
+        for (let r = 0; r <= 12; r++) {
+          for (let c = 0; c <= 12; c++) {
+            const cell = document.createElement('div');
+            if (r === 0 && c === 0) {
+              cell.className = 'mg-cell mg-hdr'; cell.textContent = '×';
+            } else if (r === 0 || c === 0) {
+              cell.className = 'mg-cell mg-hdr'; cell.textContent = r || c;
+            } else {
+              const fd = store.m1.facts[factKey(r, c)];
+              let cls = 'hm-0';
+              if (fd && (fd.ok + fd.miss) > 0) {
+                const ratio = fd.ok / (fd.ok + fd.miss);
+                cls = (fd.needsRescue || ratio < 0.6) ? 'hm-low' : (ratio < 0.85 ? 'hm-mid' : 'hm-high');
+              }
+              cell.className = `mg-cell ${cls}`;
+              cell.textContent = r * c;
+              cell.onclick = () => openCoach(r, c, { requireLockIn: false });
+            }
+            hm.appendChild(cell);
+          }
+        }
+      }
+
+      let resetArmed = false;
+      document.getElementById('m1-reset-stats').onclick = () => {
+        const btn = document.getElementById('m1-reset-stats');
+        if (!resetArmed) {
+          resetArmed = true;
+          btn.textContent = 'Tap Again to Confirm Reset';
+          btn.className = 'btn btn-rose btn-sm';
+          setTimeout(() => {
+            resetArmed = false;
+            btn.textContent = 'Reset Times Table Stats';
+            btn.className = 'btn btn-secondary btn-sm';
+          }, 3500);
+        } else {
+          resetArmed = false;
+          store.m1.stats = { total: 0, correct: 0, bestStreak: 0 };
+          store.m1.facts = {};
+          saveStore();
+          m1RenderStats();
+          m1RenderLab();
+          btn.textContent = 'Reset Times Table Stats';
+          btn.className = 'btn btn-secondary btn-sm';
+        }
+      };
+
+      /* =====================================================
+         MODULE 2: DIVISION BONDS (12X + RESIDUAL -> DECIMALS)
+         ===================================================== */
+      let m2DivMode = '12';
+      let m2 = { n: 51, d: 12, q: 4, r: 3, built: 0, step: 1, inp: '' };
+
+      document.getElementById('m2-divisors').addEventListener('click', e => {
+        const b = e.target.closest('.chip-btn');
+        if (!b) return;
+        document.querySelectorAll('#m2-divisors .chip-btn').forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        m2DivMode = b.dataset.d;
+        document.getElementById('m2-friendly-row').style.display = (m2DivMode === '12' || m2DivMode === 'mix') ? 'flex' : 'none';
+        m2NewProblem();
+      });
+      document.getElementById('m2-friendly').onchange = m2NewProblem;
+      document.getElementById('m2-new-q').onclick = m2NewProblem;
+      document.getElementById('m2-next-btn').onclick = m2NewProblem;
+
+      function m2NewProblem() {
+        const divs = [12, 4, 5, 10, 8];
+        const d = m2DivMode === 'mix' ? divs[randInt(0, divs.length - 1)] : parseInt(m2DivMode, 10);
+        const q = randInt(1, d === 12 ? 9 : 10);
+        let r = 0;
+        if (d === 12 && document.getElementById('m2-friendly').checked) {
+          const friendlyR = [0, 3, 6, 9];
+          r = friendlyR[randInt(0, friendlyR.length - 1)];
+        } else if (d === 8) {
+          const r8 = [0, 2, 4, 6];
+          r = r8[randInt(0, r8.length - 1)];
+        } else {
+          r = randInt(0, d - 1);
+        }
+        const n = d * q + r;
+        m2 = { n, d, q, r, built: 0, step: 1, inp: '' };
+
+        document.getElementById('m2-target-eq').textContent = `${n} ÷ ${d}`;
+        document.getElementById('m2-add-grp').textContent = `+ Add a ${d}`;
+        document.getElementById('m2-s1-ctrl').style.display = 'flex';
+        document.getElementById('m2-s2-ctrl').style.display = 'none';
+        document.getElementById('m2-s3-ctrl').style.display = 'none';
+        document.getElementById('m2-next-btn').style.display = 'none';
+        document.getElementById('m2-fb').className = 'feedback-box';
+        document.getElementById('m2-b1').classList.add('active');
+        document.getElementById('m2-b2').classList.remove('active');
+        document.getElementById('m2-b2-val').textContent = '?';
+        document.getElementById('m2-step-lbl').textContent = `Step 1: Build Groups of ${d}`;
+        m2RenderBlocks();
+      }
+
+      function m2RenderBlocks() {
+        const prod = m2.built * m2.d;
+        const gap = m2.n - prod;
+        document.getElementById('m2-b1-val').textContent = `${m2.d} × ${m2.built} = ${prod}`;
+        const track = document.getElementById('m2-blocks');
+        track.innerHTML = '';
+        if (m2.built === 0) {
+          track.innerHTML = `<span style="font-size:0.78rem;font-weight:700;color:var(--text-muted);">Tap "+ Add a ${m2.d}" to get as close to ${m2.n} as possible without going over!</span>`;
+        } else {
+          for (let i = 0; i < m2.built; i++) {
+            const b = document.createElement('div');
+            b.className = 'grp-block';
+            b.textContent = m2.d;
+            track.appendChild(b);
+          }
+          if (m2.step >= 3 && m2.r > 0) {
+            const rb = document.createElement('div');
+            rb.className = 'rem-block';
+            rb.textContent = `+ ${m2.r}`;
+            track.appendChild(rb);
+          }
+        }
+        document.getElementById('m2-gap-txt').textContent = gap >= 0
+          ? `Remaining gap to ${m2.n}: ${gap}`
+          : `Overshot by ${Math.abs(gap)}! Tap "− Remove".`;
+      }
+
+      document.getElementById('m2-add-grp').onclick = () => {
+        if (m2.step !== 1 || m2.built >= 12) return;
+        m2.built++;
+        m2RenderBlocks();
+      };
+      document.getElementById('m2-rem-grp').onclick = () => {
+        if (m2.step !== 1 || m2.built <= 0) return;
+        m2.built--;
+        m2RenderBlocks();
+      };
+
+      document.getElementById('m2-lock-grp').onclick = () => {
+        const fb = document.getElementById('m2-fb');
+        if (m2.built * m2.d > m2.n) {
+          fb.textContent = `Too big! ${m2.d} × ${m2.built} = ${m2.built * m2.d}, which is bigger than ${m2.n}. Remove a group!`;
+          fb.className = 'feedback-box err show';
+          return;
+        }
+        if (m2.built < m2.q) {
+          fb.textContent = `You can fit at least one more ${m2.d} inside ${m2.n}! Keep building.`;
+          fb.className = 'feedback-box info show';
+          return;
+        }
+        // Locked exact groups! Move to Step 2
+        m2.step = 2;
+        m2.inp = '';
+        fb.className = 'feedback-box';
+        document.getElementById('m2-b1').classList.remove('active');
+        document.getElementById('m2-b2').classList.add('active');
+        document.getElementById('m2-s1-ctrl').style.display = 'none';
+        document.getElementById('m2-s2-ctrl').style.display = 'flex';
+        document.getElementById('m2-step-lbl').textContent = 'Step 2: Find the Residual';
+        document.getElementById('m2-s2-prompt').textContent = `${m2.n} = ${m2.q * m2.d} +`;
+        document.getElementById('m2-s2-slot').textContent = '?';
+      };
+
+      buildKeypad(document.getElementById('m2-s2-keypad'), {
+        submitText: 'Check Residual',
+        onKey: k => {
+          if (k === 'clear') m2.inp = '';
+          else if (k === 'back') m2.inp = m2.inp.slice(0, -1);
+          else if (m2.inp.length < 2) m2.inp += k;
+          document.getElementById('m2-s2-slot').textContent = m2.inp || '?';
+        },
+        onSubmit: () => {
+          const fb = document.getElementById('m2-fb');
+          if (parseInt(m2.inp, 10) === m2.r) {
+            document.getElementById('m2-b2-val').textContent = String(m2.r);
+            m2.step = 3;
+            m2RenderBlocks();
+            document.getElementById('m2-s2-ctrl').style.display = 'none';
+            if (m2.r === 0) {
+              addStar('m2', 1);
+              fb.textContent = `⭐ Exact division! ${m2.n} = (${m2.d} × ${m2.q}) + 0 → ${m2.n} ÷ ${m2.d} = ${m2.q}`;
+              fb.className = 'feedback-box ok show';
+              document.getElementById('m2-next-btn').style.display = 'inline-flex';
+            } else {
+              m2StartStep3();
+            }
+          } else {
+            fb.textContent = `Check subtraction: ${m2.n} − ${m2.q * m2.d} = ?`;
+            fb.className = 'feedback-box err show';
+          }
+        }
+      });
+
+      function m2StartStep3() {
+        document.getElementById('m2-step-lbl').textContent = 'Step 3: Connect Residual → Decimal';
+        document.getElementById('m2-s3-ctrl').style.display = 'flex';
+        document.getElementById('m2-fb').className = 'feedback-box';
+
+        const g = gcd(m2.r, m2.d);
+        const simpStr = g > 1 ? ` (= ${m2.r / g}/${m2.d / g})` : '';
+        document.getElementById('m2-s3-bridge').textContent =
+          `Residual ${m2.r} out of ${m2.d} = ${m2.r}/${m2.d}${simpStr}`;
+
+        const bar = document.getElementById('m2-s3-bar');
+        bar.style.gridTemplateColumns = `repeat(${m2.d}, 1fr)`;
+        bar.innerHTML = '';
+        for (let i = 0; i < m2.d; i++) {
+          const c = document.createElement('div');
+          c.className = 'seg-cell' + (i < m2.r ? ' filled' : '');
+          bar.appendChild(c);
+        }
+
+        const exactDec = Number((m2.n / m2.d).toFixed(2));
+        const remDec = Number((m2.r / m2.d).toFixed(2));
+        document.getElementById('m2-s3-ask').textContent = `So ${m2.n} ÷ ${m2.d} as a decimal is:`;
+
+        const candidates = new Set([exactDec]);
+        const offsets = [0.25, 0.5, 0.75, 0.2, 0.1, 0.33, 0.67, 0.8];
+        while (candidates.size < 4) {
+          const decPart = offsets[randInt(0, offsets.length - 1)];
+          const cand = Number((m2.q + decPart).toFixed(2));
+          if (cand !== exactDec) candidates.add(cand);
+        }
+        const tilesWrap = document.getElementById('m2-s3-tiles');
+        tilesWrap.innerHTML = '';
+        Array.from(candidates).sort(() => Math.random() - 0.5).forEach(val => {
+          const btn = document.createElement('button');
+          btn.className = 'dec-tile';
+          btn.textContent = val;
+          btn.onclick = () => {
+            const fb = document.getElementById('m2-fb');
+            if (Math.abs(val - exactDec) < 0.001) {
+              addStar('m2', 2);
+              fb.textContent = `⭐ Awesome! ${m2.n} = (${m2.d} × ${m2.q}) + ${m2.r}, and ${m2.r}/${m2.d} ≈ ${remDec} → ${exactDec}!`;
+              fb.className = 'feedback-box ok show';
+              document.getElementById('m2-s3-ctrl').style.display = 'none';
+              document.getElementById('m2-next-btn').style.display = 'inline-flex';
+            } else {
+              fb.textContent = `Look at the shaded bar: ${m2.r} out of ${m2.d} parts${simpStr} is about ${remDec}. Try again!`;
+              fb.className = 'feedback-box err show';
+            }
+          };
+          tilesWrap.appendChild(btn);
+        });
+      }
+
+      /* M2 Tab 2: 12ths Residual Explorer */
+      const TWELFTH_NOTES = [
+        '0/12 = 0 — No residual left over!',
+        '1/12 ≈ 0.08 — One slice of a 12-hour clock.',
+        '2/12 = 1/6 ≈ 0.17 — Two twelfths is one sixth.',
+        '3/12 = 1/4 = 0.25 — Quarter of a dozen = 0.25!',
+        '4/12 = 1/3 ≈ 0.33 — One third of 12.',
+        '5/12 ≈ 0.42 — Just under half of 12.',
+        '6/12 = 1/2 = 0.5 — Half of a dozen = 0.5!',
+        '7/12 ≈ 0.58 — Just over half of 12.',
+        '8/12 = 2/3 ≈ 0.67 — Two thirds of 12.',
+        '9/12 = 3/4 = 0.75 — Three quarters of a dozen = 0.75!',
+        '10/12 = 5/6 ≈ 0.83 — Almost a whole 12.',
+        '11/12 ≈ 0.92 — Just 1 away from another full 12!',
+        '12/12 = 1 whole — That makes one more full group of 12!'
+      ];
+
+      function m2UpdateExplorer() {
+        const r = parseInt(document.getElementById('m2-exp-slider').value, 10);
+        const g = gcd(r, 12);
+        document.getElementById('m2-exp-frac').textContent = `${r} / 12`;
+        document.getElementById('m2-exp-simp').textContent = r === 0 ? '= 0' : (r === 12 ? '= 1 whole' : `= ${r / g}/${12 / g}`);
+        const exact = (r * 100) % 12 === 0;
+        const decVal = Number((r / 12).toFixed(2));
+        document.getElementById('m2-exp-dec').textContent = exact ? `= ${decVal}` : `≈ ${decVal}`;
+        document.getElementById('m2-exp-anchor').textContent = TWELFTH_NOTES[r];
+
+        const bar = document.getElementById('m2-exp-bar');
+        bar.innerHTML = '';
+        for (let i = 0; i < 12; i++) {
+          const c = document.createElement('div');
+          c.className = 'seg-cell' + (i < r ? ' filled' : '');
+          c.style.cursor = 'pointer';
+          c.onclick = () => { document.getElementById('m2-exp-slider').value = i + 1; m2UpdateExplorer(); };
+          bar.appendChild(c);
+        }
+
+        // 12-hour clock wedge SVG
+        const svg = document.getElementById('m2-clock-svg');
+        let wedge = '';
+        if (r === 12) {
+          wedge = `<circle cx="50" cy="50" r="44" fill="var(--emerald)" opacity="0.85"/>`;
+        } else if (r > 0) {
+          const angle = (r / 12) * 360 - 90;
+          const rad = (angle * Math.PI) / 180;
+          const x = 50 + 44 * Math.cos(rad);
+          const y = 50 + 44 * Math.sin(rad);
+          const largeArc = r > 6 ? 1 : 0;
+          wedge = `<path d="M50,50 L50,6 A44,44 0 ${largeArc},1 ${x.toFixed(1)},${y.toFixed(1)} Z" fill="var(--emerald)" opacity="0.85"/>`;
+        }
+        let ticks = '';
+        for (let i = 0; i < 12; i++) {
+          const rad = ((i * 30 - 90) * Math.PI) / 180;
+          const x1 = 50 + 38 * Math.cos(rad), y1 = 50 + 38 * Math.sin(rad);
+          const x2 = 50 + 44 * Math.cos(rad), y2 = 50 + 44 * Math.sin(rad);
+          ticks += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="var(--text)" stroke-width="2"/>`;
+        }
+        svg.innerHTML = `<circle cx="50" cy="50" r="44" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="3"/>${wedge}${ticks}<circle cx="50" cy="50" r="3" fill="var(--text)"/>`;
+      }
+      document.getElementById('m2-exp-slider').addEventListener('input', m2UpdateExplorer);
+
+      /* M2 Tab 3: Fact Families & Dividing 10s */
+      document.getElementById('m2-fam-mode').addEventListener('click', e => {
+        const b = e.target.closest('.chip-btn');
+        if (!b) return;
+        document.querySelectorAll('#m2-fam-mode .chip-btn').forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        document.getElementById('m2-tri-view').style.display = b.dataset.fm === 'tri' ? 'flex' : 'none';
+        document.getElementById('m2-div10-view').style.display = b.dataset.fm === 'div10' ? 'flex' : 'none';
+      });
+
+      let m2Tri = { a: 7, b: 12, p: 84, rows: [], active: 0, inp: '' };
+      function m2NewTri() {
+        const a = randInt(3, 12);
+        const b = randInt(3, 12);
+        const p = a * b;
+        m2Tri = {
+          a, b, p,
+          active: 0,
+          inp: '',
+          rows: [
+            { txt: `${a} × ${b} =`, ans: p, val: '', done: false },
+            { txt: `${b} × ${a} =`, ans: p, val: '', done: false },
+            { txt: `${p} ÷ ${a} =`, ans: b, val: '', done: false },
+            { txt: `${p} ÷ ${b} =`, ans: a, val: '', done: false }
+          ]
+        };
+        document.getElementById('m2-tri-top').textContent = p;
+        document.getElementById('m2-tri-a').textContent = a;
+        document.getElementById('m2-tri-b').textContent = b;
+        document.getElementById('m2-tri-fb').className = 'feedback-box';
+        m2RenderTri();
+      }
+      function m2RenderTri() {
+        const wrap = document.getElementById('m2-tri-rows');
+        wrap.innerHTML = '';
+        m2Tri.rows.forEach((r, idx) => {
+          const box = document.createElement('div');
+          box.className = 'tri-eq-box' + (r.done ? ' done' : (idx === m2Tri.active ? ' active' : ''));
+          box.textContent = `${r.txt} ${r.val || '?'}`;
+          box.onclick = () => { if (!r.done) { m2Tri.active = idx; m2RenderTri(); } };
+          wrap.appendChild(box);
+        });
+      }
+      buildKeypad(document.getElementById('m2-tri-keypad'), {
+        submitText: 'Check Equation',
+        onKey: k => {
+          const row = m2Tri.rows[m2Tri.active];
+          if (!row || row.done) return;
+          if (k === 'clear') row.val = '';
+          else if (k === 'back') row.val = row.val.slice(0, -1);
+          else if (row.val.length < 3) row.val += k;
+          m2RenderTri();
+        },
+        onSubmit: () => {
+          const row = m2Tri.rows[m2Tri.active];
+          const fb = document.getElementById('m2-tri-fb');
+          if (parseInt(row.val, 10) === row.ans) {
+            row.done = true;
+            const nextIdx = m2Tri.rows.findIndex(x => !x.done);
+            if (nextIdx === -1) {
+              addStar('m2', 1);
+              fb.textContent = `⭐ Fact family complete! ${m2Tri.a}, ${m2Tri.b}, and ${m2Tri.p} work together!`;
+              fb.className = 'feedback-box ok show';
+              m2RenderTri();
+              setTimeout(m2NewTri, 1000);
+            } else {
+              m2Tri.active = nextIdx;
+              fb.className = 'feedback-box';
+              m2RenderTri();
+            }
+          } else {
+            fb.textContent = `Use the three triangle numbers (${m2Tri.a}, ${m2Tri.b}, ${m2Tri.p})!`;
+            fb.className = 'feedback-box err show';
+          }
+        }
+      });
+
+      let m2D10 = { n: 240, d: 10, ans: 24, inp: '' };
+      function m2NewDiv10() {
+        const mult = randInt(2, 95);
+        m2D10 = { n: mult * 10, d: 10, ans: mult, inp: '' };
+        document.getElementById('m2-d10-eq').textContent = `${m2D10.n} ÷ 10 =`;
+        document.getElementById('m2-d10-slot').textContent = '?';
+        document.getElementById('m2-d10-hint').textContent = `How many tens make ${m2D10.n}?`;
+        document.getElementById('m2-d10-fb').className = 'feedback-box';
+      }
+      buildKeypad(document.getElementById('m2-d10-keypad'), {
+        onKey: k => {
+          if (k === 'clear') m2D10.inp = '';
+          else if (k === 'back') m2D10.inp = m2D10.inp.slice(0, -1);
+          else if (m2D10.inp.length < 3) m2D10.inp += k;
+          document.getElementById('m2-d10-slot').textContent = m2D10.inp || '?';
+        },
+        onSubmit: () => {
+          const fb = document.getElementById('m2-d10-fb');
+          if (parseInt(m2D10.inp, 10) === m2D10.ans) {
+            addStar('m2', 1);
+            fb.textContent = `⭐ Correct! ${m2D10.ans} × 10 = ${m2D10.n}`;
+            fb.className = 'feedback-box ok show';
+            setTimeout(m2NewDiv10, 900);
+          } else {
+            fb.textContent = `Dividing by 10 shifts digits one place right! Try again.`;
+            fb.className = 'feedback-box err show';
+          }
+        }
+      });
+
+      /* =====================================================
+         MODULE 3: KILOMETRES & METRES TRACK
+         ===================================================== */
+      const M3_MAX = 3000;
+
+      function fmtMeters(m) {
+        return Math.round(m).toLocaleString('en-GB') + ' m';
+      }
+      function fmtKm(m, padTwo = false) {
+        const whole = Math.floor(m / 1000);
+        const rem = m % 1000;
+        if (rem === 0) return padTwo ? `${whole}.00 km` : `${whole} km`;
+        const dec3 = String(rem).padStart(3, '0');
+        let trimmed = dec3.replace(/0+$/, '');
+        if (padTwo && trimmed.length === 1) trimmed += '0';
+        return `${whole}.${trimmed} km`;
+      }
+      function fmtKmNum(m) {
+        const whole = Math.floor(m / 1000);
+        const rem = m % 1000;
+        if (rem === 0) return String(whole);
+        return `${whole}.${String(rem).padStart(3, '0').replace(/0+$/, '')}`;
+      }
+
+      function renderTrackTicks(container, unitMode = 'km') {
+        container.innerHTML = '';
+        for (let m = 0; m <= M3_MAX; m += 100) {
+          const pct = (m / M3_MAX) * 100;
+          const isMajor = m % 500 === 0;
+          const tick = document.createElement('div');
+          tick.className = 't-tick' + (isMajor ? ' major' : '');
+          tick.style.left = pct + '%';
+          container.appendChild(tick);
+
+          if (isMajor) {
+            const lbl = document.createElement('div');
+            lbl.className = 't-tick-lbl';
+            lbl.style.left = pct + '%';
+            lbl.textContent = unitMode === 'm' ? (m === 0 ? '0' : `${m}m`) : (m === 0 ? '0' : fmtKmNum(m) + 'km');
+            container.appendChild(lbl);
+          }
+        }
+      }
+
+      function bindCalibratedTrack(outerEl, innerEl, getStep, onChange) {
+        let dragging = false;
+        function updateFromEvent(e) {
+          const rect = innerEl.getBoundingClientRect();
+          if (rect.width <= 0) return;
+          const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+          const step = getStep();
+          const snapped = Math.round((ratio * M3_MAX) / step) * step;
+          onChange(Math.max(0, Math.min(M3_MAX, snapped)));
+        }
+        outerEl.addEventListener('pointerdown', e => {
+          dragging = true;
+          try { outerEl.setPointerCapture(e.pointerId); } catch (err) {}
+          updateFromEvent(e);
+        });
+        outerEl.addEventListener('pointermove', e => {
+          if (!dragging) return;
+          updateFromEvent(e);
+        });
+        outerEl.addEventListener('pointerup', e => {
+          dragging = false;
+          try { outerEl.releasePointerCapture(e.pointerId); } catch (err) {}
+        });
+        outerEl.addEventListener('pointercancel', () => { dragging = false; });
+      }
+
+      /* M3 Tab 1: Track Explorer */
+      let m3ExpMeters = 1400;
+      let m3ExpStep = 100;
+
+      function m3ExpSet(val) {
+        m3ExpMeters = Math.max(0, Math.min(M3_MAX, Math.round(val)));
+        m3ExpRender();
+      }
+
+      function m3ExpRender() {
+        const pct = (m3ExpMeters / M3_MAX) * 100;
+        document.getElementById('m3-exp-m').textContent = fmtMeters(m3ExpMeters);
+        document.getElementById('m3-exp-km').textContent = fmtKm(m3ExpMeters);
+        document.getElementById('m3-exp-fill').style.width = pct + '%';
+        document.getElementById('m3-exp-runner').style.left = pct + '%';
+        document.getElementById('m3-exp-badge').textContent = fmtKm(m3ExpMeters);
+        const rng = document.getElementById('m3-exp-range');
+        rng.step = m3ExpStep;
+        rng.value = m3ExpMeters;
+
+        const fullKm = Math.floor(m3ExpMeters / 1000);
+        const remM = m3ExpMeters % 1000;
+        const bar = document.getElementById('m3-exp-bond-bar');
+        bar.innerHTML = '';
+        if (m3ExpMeters === 0) {
+          bar.innerHTML = '<span style="font-size:0.78rem;font-weight:700;color:var(--text-muted);">Drag the runner to build Kilometre Bonds!</span>';
+        } else {
+          for (let i = 0; i < fullKm; i++) {
+            const b = document.createElement('div');
+            b.className = 'km-block'; b.textContent = '1 km (1000 m)';
+            bar.appendChild(b);
+          }
+          if (remM > 0) {
+            const b = document.createElement('div');
+            b.className = 'm-block'; b.textContent = `+ ${remM} m (${fmtKm(remM)})`;
+            bar.appendChild(b);
+          }
+        }
+        const wholeM = fullKm * 1000;
+        document.getElementById('m3-exp-bond-txt').textContent =
+          `${m3ExpMeters} m = ${wholeM} m (${fullKm} km) + ${remM} m (${fmtKm(remM)}) = ${fmtKm(m3ExpMeters)}`;
+      }
+
+      renderTrackTicks(document.getElementById('m3-exp-ticks'), 'km');
+      bindCalibratedTrack(
+        document.getElementById('m3-exp-track-outer'),
+        document.getElementById('m3-exp-track'),
+        () => m3ExpStep,
+        m3ExpSet
+      );
+      document.getElementById('m3-exp-range').addEventListener('input', e => m3ExpSet(Number(e.target.value)));
+
+      document.getElementById('m3-step-pills').addEventListener('click', e => {
+        const b = e.target.closest('.chip-btn');
+        if (!b) return;
+        document.querySelectorAll('#m3-step-pills .chip-btn').forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        m3ExpStep = parseInt(b.dataset.step, 10);
+        m3ExpMeters = Math.round(m3ExpMeters / m3ExpStep) * m3ExpStep;
+        const fineBtns = document.querySelectorAll('#m3-exp-fine button');
+        if (m3ExpStep === 10) {
+          fineBtns[0].dataset.delta = -100; fineBtns[0].textContent = '−100m';
+          fineBtns[1].dataset.delta = -10; fineBtns[1].textContent = '−10m';
+          fineBtns[2].dataset.delta = 10; fineBtns[2].textContent = '+10m';
+          fineBtns[3].dataset.delta = 100; fineBtns[3].textContent = '+100m';
+        } else {
+          fineBtns[0].dataset.delta = -100; fineBtns[0].textContent = '−100m';
+          fineBtns[1].dataset.delta = -50; fineBtns[1].textContent = '−50m';
+          fineBtns[2].dataset.delta = 50; fineBtns[2].textContent = '+50m';
+          fineBtns[3].dataset.delta = 100; fineBtns[3].textContent = '+100m';
+        }
+        m3ExpRender();
+      });
+
+      document.getElementById('m3-exp-fine').addEventListener('click', e => {
+        const b = e.target.closest('button');
+        if (!b) return;
+        m3ExpSet(m3ExpMeters + parseInt(b.dataset.delta, 10));
+      });
+
+      /* M3 Tab 2: Place on Track Challenge */
+      let m3Pl = { target: 1600, promptUnit: 'km', cur: 0, solved: false };
+
+      function m3PlaceNew() {
+        const target = randInt(2, 58) * 50;
+        const promptUnit = Math.random() < 0.5 ? 'km' : 'm';
+        m3Pl = { target, promptUnit, cur: 0, solved: false };
+        document.getElementById('m3-pl-prompt').textContent =
+          promptUnit === 'km' ? `Move the runner to ${fmtKm(target)}` : `Move the runner to ${fmtMeters(target)}`;
+        renderTrackTicks(document.getElementById('m3-pl-ticks'), promptUnit === 'km' ? 'm' : 'km');
+        document.getElementById('m3-pl-target-pin').style.display = 'none';
+        document.getElementById('m3-pl-fb').className = 'feedback-box';
+        document.getElementById('m3-pl-check').textContent = 'Check Position';
+        m3PlaceRender();
+      }
+
+      function m3PlaceSet(val) {
+        if (m3Pl.solved) return;
+        m3Pl.cur = Math.max(0, Math.min(M3_MAX, Math.round(val / 50) * 50));
+        m3PlaceRender();
+      }
+
+      function m3PlaceRender() {
+        const pct = (m3Pl.cur / M3_MAX) * 100;
+        document.getElementById('m3-pl-fill').style.width = pct + '%';
+        document.getElementById('m3-pl-runner').style.left = pct + '%';
+        document.getElementById('m3-pl-badge').textContent =
+          m3Pl.promptUnit === 'km' ? fmtMeters(m3Pl.cur) : fmtKm(m3Pl.cur);
+        document.getElementById('m3-pl-range').value = m3Pl.cur;
+      }
+
+      bindCalibratedTrack(
+        document.getElementById('m3-pl-track-outer'),
+        document.getElementById('m3-pl-track'),
+        () => 50,
+        m3PlaceSet
+      );
+      document.getElementById('m3-pl-range').addEventListener('input', e => m3PlaceSet(Number(e.target.value)));
+      document.getElementById('m3-pl-fine').addEventListener('click', e => {
+        const b = e.target.closest('button');
+        if (b) m3PlaceSet(m3Pl.cur + parseInt(b.dataset.delta, 10));
+      });
+      document.getElementById('m3-pl-new').onclick = m3PlaceNew;
+      document.getElementById('m3-pl-check').onclick = () => {
+        if (m3Pl.solved) { m3PlaceNew(); return; }
+        const fb = document.getElementById('m3-pl-fb');
+        const diff = m3Pl.cur - m3Pl.target;
+        if (diff === 0) {
+          m3Pl.solved = true;
+          addStar('m3', 1);
+          const pin = document.getElementById('m3-pl-target-pin');
+          pin.style.left = (m3Pl.target / M3_MAX) * 100 + '%';
+          pin.style.display = 'block';
+          fb.textContent = `⭐ Exact match! ${fmtKm(m3Pl.target)} = ${fmtMeters(m3Pl.target)}`;
+          fb.className = 'feedback-box ok show';
+          document.getElementById('m3-pl-check').textContent = 'Next Target →';
+        } else {
+          const dir = diff > 0 ? 'too far right' : 'too far left';
+          fb.textContent = `Almost! You are ${Math.abs(diff)} m ${dir}. Try adjusting!`;
+          fb.className = 'feedback-box err show';
+        }
+      };
+
+      /* M3 Tab 3: Convert km <-> m */
+      let m3CMode = 'mix';
+      let m3C = { meters: 1600, dir: 'km2m', ansNum: 1600, inp: '' };
+
+      renderTrackTicks(document.getElementById('m3-c-ticks'), 'km');
+
+      document.getElementById('m3-c-modes').addEventListener('click', e => {
+        const b = e.target.closest('.chip-btn');
+        if (!b) return;
+        document.querySelectorAll('#m3-c-modes .chip-btn').forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        m3CMode = b.dataset.cm;
+        m3ConvNew();
+      });
+
+      function m3ConvNew() {
+        const dir = m3CMode === 'mix' ? (Math.random() < 0.5 ? 'km2m' : 'm2km') : m3CMode;
+        const meters = randInt(1, 59) * 50;
+        m3C = {
+          meters,
+          dir,
+          ansNum: dir === 'km2m' ? meters : meters / 1000,
+          inp: ''
+        };
+        document.getElementById('m3-c-text').textContent = dir === 'km2m' ? `${fmtKm(meters)} =` : `${fmtMeters(meters)} =`;
+        document.getElementById('m3-c-unit').textContent = dir === 'km2m' ? 'm' : 'km';
+        document.getElementById('m3-c-slot').textContent = '?';
+        document.getElementById('m3-c-hint').classList.remove('show');
+        document.getElementById('m3-c-fb').className = 'feedback-box';
+        document.getElementById('m3-c-fill').style.width = '0%';
+        document.getElementById('m3-c-runner').style.left = '0%';
+        document.getElementById('m3-c-badge').style.display = 'none';
+      }
+
+      function m3ConvAnimateTrack(showLabel) {
+        const pct = (m3C.meters / M3_MAX) * 100;
+        document.getElementById('m3-c-fill').style.width = pct + '%';
+        document.getElementById('m3-c-runner').style.left = pct + '%';
+        const badge = document.getElementById('m3-c-badge');
+        badge.textContent = showLabel;
+        badge.style.display = 'block';
+      }
+
+      document.getElementById('m3-c-hint-btn').onclick = () => {
+        const fullKm = Math.floor(m3C.meters / 1000), remM = m3C.meters % 1000;
+        m3ConvAnimateTrack(m3C.dir === 'km2m' ? fmtKm(m3C.meters) : fmtMeters(m3C.meters));
+        const h = document.getElementById('m3-c-hint');
+        h.textContent = `1 km = 1000 m → ${fullKm} km (${fullKm * 1000} m) + ${remM} m (${fmtKm(remM)})`;
+        h.classList.add('show');
+      };
+
+      buildKeypad(document.getElementById('m3-c-keypad'), {
+        decimal: true,
+        onKey: k => {
+          if (k === 'back') m3C.inp = m3C.inp.slice(0, -1);
+          else if (k === '.' && m3C.inp.includes('.')) return;
+          else if (m3C.inp.length < 6) m3C.inp += k;
+          document.getElementById('m3-c-slot').textContent = m3C.inp || '?';
+        },
+        onSubmit: () => {
+          const fb = document.getElementById('m3-c-fb');
+          const val = parseFloat(m3C.inp);
+          if (!isNaN(val) && Math.abs(val - m3C.ansNum) < 0.0001) {
+            addStar('m3', 1);
+            m3ConvAnimateTrack(`${fmtKm(m3C.meters)} = ${fmtMeters(m3C.meters)}`);
+            fb.textContent = `⭐ Correct! ${fmtKm(m3C.meters)} = ${fmtMeters(m3C.meters)}`;
+            fb.className = 'feedback-box ok show';
+            setTimeout(m3ConvNew, 1100);
+          } else {
+            fb.textContent = 'Not quite — tap "💡 Show on Track" to see the 1000m = 1km bond!';
+            fb.className = 'feedback-box err show';
+          }
+        }
+      });
+
+      /* =====================================================
+         MODULE 4: UK MONEY DECIMALS LAB (£ & p)
+         ===================================================== */
+      const UK_COINS = [
+        { val: 200, lbl: '£2' },
+        { val: 100, lbl: '£1' },
+        { val: 50,  lbl: '50p' },
+        { val: 20,  lbl: '20p' },
+        { val: 10,  lbl: '10p' },
+        { val: 5,   lbl: '5p' },
+        { val: 2,   lbl: '2p' },
+        { val: 1,   lbl: '1p' }
+      ];
+
+      function fmtPounds(pence) {
+        const p = Math.floor(pence / 100);
+        const r = pence % 100;
+        return `£${p}.${String(r).padStart(2, '0')}`;
+      }
+
+      function decomposeCoins(pence, allowPounds = true) {
+        const denoms = allowPounds ? [200, 100, 50, 20, 10, 5, 2, 1] : [50, 20, 10, 5, 2, 1];
+        const out = [];
+        let rem = pence;
+        for (const d of denoms) {
+          while (rem >= d) { out.push(d); rem -= d; }
+        }
+        return out;
+      }
+
+      function makeCoinEl(val, { anim = true, delayMs = 0, onClick = null } = {}) {
+        const meta = UK_COINS.find(c => c.val === val) || { val, lbl: val + 'p' };
+        const el = document.createElement('div');
+        el.className = `uk-coin coin-${val}` + (anim ? ' coin-anim-drop' : '');
+        if (anim && delayMs > 0) el.style.animationDelay = delayMs + 'ms';
+        el.textContent = meta.lbl;
+        if (onClick) el.addEventListener('click', onClick);
+        return el;
+      }
+
+      function buildCoinPicker(container, onPick) {
+        container.innerHTML = '';
+        UK_COINS.forEach(c => {
+          const btn = document.createElement('button');
+          btn.className = 'coin-pick-btn';
+          const preview = makeCoinEl(c.val, { anim: false });
+          preview.style.pointerEvents = 'none';
+          preview.style.transform = 'scale(0.82)';
+          btn.appendChild(preview);
+          btn.addEventListener('click', () => onPick(c.val));
+          container.appendChild(btn);
+        });
+      }
+
+      /* M4 Tab 1: Coin Lab (Explore) */
+      let m4LabCoins = [];
+
+      function m4LabRender(animateLast = false, bundleAnim = false) {
+        const mat = document.getElementById('m4-lab-mat');
+        mat.innerHTML = '';
+        if (!m4LabCoins.length) {
+          mat.innerHTML = '<div class="money-mat-empty">Tap coins below to drop them on the mat! (Tap a coin to remove it)</div>';
+        } else {
+          m4LabCoins.forEach((val, idx) => {
+            const isLast = animateLast && idx === m4LabCoins.length - 1;
+            const el = makeCoinEl(val, {
+              anim: isLast,
+              onClick: () => { m4LabCoins.splice(idx, 1); m4LabRender(false); }
+            });
+            if (bundleAnim && idx === m4LabCoins.length - 1) el.classList.add('coin-anim-bundle');
+            mat.appendChild(el);
+          });
+        }
+
+        const total = m4LabCoins.reduce((s, v) => s + v, 0);
+        const loosePence = m4LabCoins.filter(v => v < 100).reduce((s, v) => s + v, 0);
+        const pounds = Math.floor(total / 100);
+        const remP = total % 100;
+        const tens = Math.floor(remP / 10);
+        const hund = remP % 10;
+
+        document.getElementById('m4-lab-p').textContent = `${total}p`;
+        document.getElementById('m4-lab-l').textContent = fmtPounds(total);
+        document.getElementById('m4-pv-ones').textContent = pounds;
+        document.getElementById('m4-pv-tens').textContent = tens;
+        document.getElementById('m4-pv-hund').textContent = hund;
+        document.getElementById('m4-lab-break').textContent =
+          `${total}p = ${pounds * 100}p (£${pounds}) + ${remP}p (${fmtPounds(remP)}) = ${fmtPounds(total)} (${total}/100 of £1)`;
+        document.getElementById('m4-trade-btn').style.display = loosePence >= 100 ? 'inline-flex' : 'none';
+      }
+
+      buildCoinPicker(document.getElementById('m4-lab-picker'), val => {
+        if (m4LabCoins.length >= 24) return;
+        m4LabCoins.push(val);
+        m4LabRender(true);
+      });
+
+      document.getElementById('m4-lab-clear').onclick = () => { m4LabCoins = []; m4LabRender(false); };
+
+      document.getElementById('m4-trade-btn').onclick = () => {
+        const poundCoins = m4LabCoins.filter(v => v >= 100);
+        const looseTotal = m4LabCoins.filter(v => v < 100).reduce((s, v) => s + v, 0);
+        if (looseTotal < 100) return;
+        const remCoins = decomposeCoins(looseTotal - 100, false);
+        m4LabCoins = [...poundCoins, ...remCoins, 100];
+        m4LabRender(false, true);
+      };
+
+      document.getElementById('m4-presets').addEventListener('click', e => {
+        const b = e.target.closest('.chip-btn');
+        if (!b) return;
+        const target = parseInt(b.dataset.p, 10);
+        const seq = decomposeCoins(target, true);
+        m4LabCoins = [];
+        m4LabRender(false);
+        seq.forEach((v, i) => {
+          setTimeout(() => {
+            m4LabCoins.push(v);
+            m4LabRender(true);
+          }, i * 110);
+        });
+      });
+
+      /* M4 Tab 2: Pence -> Pounds (p -> £) */
+      const P2L_BANK = [137, 264, 205, 108, 75, 9, 140, 350, 409, 62, 199, 280];
+      let m4P2L = { pence: 137, inp: '', grouped: false };
+
+      function m4P2LNew() {
+        const pence = P2L_BANK[randInt(0, P2L_BANK.length - 1)];
+        m4P2L = { pence, inp: '', grouped: false };
+        document.getElementById('m4-p2l-prompt').textContent = `Write ${pence} pence in pounds (£)`;
+        document.getElementById('m4-p2l-slot').textContent = '?';
+        document.getElementById('m4-p2l-fb').className = 'feedback-box';
+        document.getElementById('m4-p2l-group-btn').style.display = pence >= 100 ? 'inline-flex' : 'none';
+        m4P2LRenderMat();
+      }
+
+      function m4P2LRenderMat() {
+        const mat = document.getElementById('m4-p2l-mat');
+        mat.innerHTML = '';
+        if (m4P2L.grouped && m4P2L.pence >= 100) {
+          const pounds = Math.floor(m4P2L.pence / 100);
+          const rem = m4P2L.pence % 100;
+          for (let i = 0; i < pounds; i++) {
+            const c = makeCoinEl(100, { anim: true, delayMs: i * 90 });
+            c.classList.add('coin-anim-bundle');
+            mat.appendChild(c);
+          }
+          if (rem > 0) {
+            const div = document.createElement('div'); div.className = 'mat-divider'; mat.appendChild(div);
+            decomposeCoins(rem, false).forEach((v, i) => mat.appendChild(makeCoinEl(v, { anim: true, delayMs: (pounds + i) * 70 })));
+          }
+        } else {
+          decomposeCoins(m4P2L.pence, true).forEach((v, i) => mat.appendChild(makeCoinEl(v, { anim: true, delayMs: i * 70 })));
+        }
+      }
+
+      document.getElementById('m4-p2l-group-btn').onclick = () => {
+        m4P2L.grouped = true;
+        m4P2LRenderMat();
+        const fb = document.getElementById('m4-p2l-fb');
+        const pounds = Math.floor(m4P2L.pence / 100), rem = m4P2L.pence % 100;
+        fb.textContent = `Grouped! ${m4P2L.pence}p = ${pounds} × £1 (${pounds * 100}p) + ${rem}p`;
+        fb.className = 'feedback-box info show';
+      };
+
+      buildKeypad(document.getElementById('m4-p2l-keypad'), {
+        decimal: true,
+        onKey: k => {
+          if (k === 'back') m4P2L.inp = m4P2L.inp.slice(0, -1);
+          else if (k === '.' && m4P2L.inp.includes('.')) return;
+          else if (m4P2L.inp.length < 6) m4P2L.inp += k;
+          document.getElementById('m4-p2l-slot').textContent = m4P2L.inp || '?';
+        },
+        onSubmit: () => {
+          const fb = document.getElementById('m4-p2l-fb');
+          const val = parseFloat(m4P2L.inp);
+          const expected = m4P2L.pence / 100;
+          if (!isNaN(val) && Math.abs(val - expected) < 0.0001) {
+            addStar('m4', 1);
+            const exactStr = fmtPounds(m4P2L.pence);
+            const note = (m4P2L.pence % 10 === 0 && !m4P2L.inp.endsWith('0'))
+              ? ` (Tip: money uses 2 decimal places: ${exactStr})` : '';
+            fb.textContent = `⭐ Correct! ${m4P2L.pence}p = ${exactStr}${note}`;
+            fb.className = 'feedback-box ok show';
+            setTimeout(m4P2LNew, 1100);
+          } else {
+            fb.textContent = `Not quite! Remember 100p = £1.00. Try grouping the 100p!`;
+            fb.className = 'feedback-box err show';
+          }
+        }
+      });
+
+      /* M4 Tab 3: Pounds -> Pence (£ -> p) */
+      const L2P_BANK = [137, 205, 64, 7, 150, 248, 309, 85, 112, 420];
+      let m4L2P = { pence: 137, inp: '', split: false };
+
+      function m4L2PNew() {
+        const pence = L2P_BANK[randInt(0, L2P_BANK.length - 1)];
+        m4L2P = { pence, inp: '', split: false };
+        document.getElementById('m4-l2p-prompt').textContent = `Write ${fmtPounds(pence)} in pence (p)`;
+        document.getElementById('m4-l2p-slot').textContent = '?';
+        document.getElementById('m4-l2p-fb').className = 'feedback-box';
+        document.getElementById('m4-l2p-split-btn').style.display = pence >= 100 ? 'inline-flex' : 'none';
+        m4L2PRenderMat();
+      }
+
+      function m4L2PRenderMat() {
+        const mat = document.getElementById('m4-l2p-mat');
+        mat.innerHTML = '';
+        const coins = decomposeCoins(m4L2P.pence, true);
+        coins.forEach((v, i) => {
+          if (m4L2P.split && v >= 100) {
+            const b = document.createElement('div');
+            b.className = 'coin-split-badge';
+            b.style.animationDelay = (i * 80) + 'ms';
+            b.textContent = `${v}p`;
+            mat.appendChild(b);
+          } else {
+            mat.appendChild(makeCoinEl(v, { anim: true, delayMs: i * 70 }));
+          }
+        });
+      }
+
+      document.getElementById('m4-l2p-split-btn').onclick = () => {
+        m4L2P.split = true;
+        m4L2PRenderMat();
+        const pounds = Math.floor(m4L2P.pence / 100), rem = m4L2P.pence % 100;
+        const fb = document.getElementById('m4-l2p-fb');
+        fb.textContent = `Split! £${pounds} = ${pounds * 100}p, plus ${rem}p = ?`;
+        fb.className = 'feedback-box info show';
+      };
+
+      buildKeypad(document.getElementById('m4-l2p-keypad'), {
+        onKey: k => {
+          if (k === 'clear') m4L2P.inp = '';
+          else if (k === 'back') m4L2P.inp = m4L2P.inp.slice(0, -1);
+          else if (m4L2P.inp.length < 4) m4L2P.inp += k;
+          document.getElementById('m4-l2p-slot').textContent = m4L2P.inp || '?';
+        },
+        onSubmit: () => {
+          const fb = document.getElementById('m4-l2p-fb');
+          if (parseInt(m4L2P.inp, 10) === m4L2P.pence) {
+            addStar('m4', 1);
+            fb.textContent = `⭐ Spot on! ${fmtPounds(m4L2P.pence)} = ${m4L2P.pence}p`;
+            fb.className = 'feedback-box ok show';
+            setTimeout(m4L2PNew, 1000);
+          } else {
+            fb.textContent = `Try tapping "💥 Split £1 → 100p" to count all the pence!`;
+            fb.className = 'feedback-box err show';
+          }
+        }
+      });
+
+      /* M4 Tab 4: Make the Amount (Coin Builder Game) */
+      let m4B = { target: 137, asPounds: true, coins: [], won: false };
+
+      function m4BuildNew() {
+        const pool = [137, 205, 84, 165, 240, 95, 118, 310, 56, 173];
+        const target = pool[randInt(0, pool.length - 1)];
+        const asPounds = Math.random() < 0.5;
+        m4B = { target, asPounds, coins: [], won: false };
+        document.getElementById('m4-b-prompt').textContent =
+          `Build ${asPounds ? fmtPounds(target) : target + 'p'} with coins!`;
+        document.getElementById('m4-b-fb').className = 'feedback-box';
+        document.getElementById('m4-b-check').textContent = 'Check Tray';
+        m4BuildRender(false);
+      }
+
+      function m4BuildRender(animLast = false) {
+        const mat = document.getElementById('m4-b-mat');
+        mat.innerHTML = '';
+        if (!m4B.coins.length) {
+          mat.innerHTML = '<div class="money-mat-empty">Tap coins below to add them to your tray!</div>';
+        } else {
+          m4B.coins.forEach((val, idx) => {
+            const el = makeCoinEl(val, {
+              anim: animLast && idx === m4B.coins.length - 1,
+              onClick: () => { if (!m4B.won) { m4B.coins.splice(idx, 1); m4BuildRender(false); } }
+            });
+            if (m4B.won) el.classList.add('coin-anim-win');
+            mat.appendChild(el);
+          });
+        }
+        const total = m4B.coins.reduce((s, v) => s + v, 0);
+        const showTot = document.getElementById('m4-b-show-tot').checked;
+        document.getElementById('m4-b-tot-lbl').textContent = showTot
+          ? `In tray: ${total}p (${fmtPounds(total)})`
+          : `Coins in tray: ${m4B.coins.length}`;
+      }
+
+      buildCoinPicker(document.getElementById('m4-b-picker'), val => {
+        if (m4B.won || m4B.coins.length >= 20) return;
+        m4B.coins.push(val);
+        m4BuildRender(true);
+      });
+      document.getElementById('m4-b-show-tot').onchange = () => m4BuildRender(false);
+      document.getElementById('m4-b-clear').onclick = () => { if (!m4B.won) { m4B.coins = []; m4BuildRender(false); } };
+      document.getElementById('m4-b-check').onclick = () => {
+        if (m4B.won) { m4BuildNew(); return; }
+        const total = m4B.coins.reduce((s, v) => s + v, 0);
+        const fb = document.getElementById('m4-b-fb');
+        if (total === m4B.target) {
+          m4B.won = true;
+          addStar('m4', 1);
+          m4BuildRender(false);
+          fb.textContent = `⭐ Victory! ${m4B.target}p = ${fmtPounds(m4B.target)}!`;
+          fb.className = 'feedback-box ok show';
+          document.getElementById('m4-b-check').textContent = 'Next Challenge →';
+        } else if (total < m4B.target) {
+          const need = m4B.target - total;
+          fb.textContent = `Not enough yet! Add ${need}p (${fmtPounds(need)}) more.`;
+          fb.className = 'feedback-box info show';
+        } else {
+          const over = total - m4B.target;
+          fb.textContent = `Too much! Take away ${over}p (${fmtPounds(over)}) by tapping coins on the mat.`;
+          fb.className = 'feedback-box err show';
+        }
+      };
+
+      /* =====================================================
+         MODULE 5: GRID METHOD MULTIPLICATION (WEEK 3)
+         ===================================================== */
+      let m5 = { tens: 30, ones: 4, mult: 6, active: 'b1', vals: { b1: '', b2: '', tot: '' } };
+      function m5New() {
+        const t = randInt(2, 8) * 10, o = randInt(2, 9), m = randInt(3, 9);
+        m5 = { tens: t, ones: o, mult: m, active: 'b1', vals: { b1: '', b2: '', tot: '' } };
+        document.getElementById('m5-title').textContent = `${t + o} × ${m}`;
+        document.getElementById('m5-tens-hdr').textContent = t;
+        document.getElementById('m5-ones-hdr').textContent = o;
+        document.getElementById('m5-mult-hdr').textContent = m;
+        document.getElementById('m5-b1-eq').textContent = `${t} × ${m}`;
+        document.getElementById('m5-b2-eq').textContent = `${o} × ${m}`;
+        document.getElementById('m5-fb').className = 'feedback-box';
+        m5Render();
+      }
+      function m5Render() {
+        document.getElementById('m5-b1-val').textContent = m5.vals.b1 || '?';
+        document.getElementById('m5-b2-val').textContent = m5.vals.b2 || '?';
+        document.getElementById('m5-total-slot').textContent = m5.vals.tot || '?';
+        document.getElementById('m5-box1').classList.toggle('active-slot', m5.active === 'b1');
+        document.getElementById('m5-box2').classList.toggle('active-slot', m5.active === 'b2');
+        document.getElementById('m5-total-slot').classList.toggle('active-slot', m5.active === 'tot');
+      }
+      document.getElementById('m5-box1').onclick = () => { m5.active = 'b1'; m5Render(); };
+      document.getElementById('m5-box2').onclick = () => { m5.active = 'b2'; m5Render(); };
+      document.getElementById('m5-total-slot').onclick = () => { m5.active = 'tot'; m5Render(); };
+      document.getElementById('m5-new').onclick = m5New;
+
+      buildKeypad(document.getElementById('m5-keypad'), {
+        submitText: 'Check Grid',
+        onKey: k => {
+          let v = m5.vals[m5.active];
+          if (k === 'clear') v = ''; else if (k === 'back') v = v.slice(0, -1); else if (v.length < 4) v += k;
+          m5.vals[m5.active] = v; m5Render();
+        },
+        onSubmit: () => {
+          const e1 = m5.tens * m5.mult, e2 = m5.ones * m5.mult, et = e1 + e2;
+          const fb = document.getElementById('m5-fb');
+          if (parseInt(m5.vals.b1, 10) === e1 && parseInt(m5.vals.b2, 10) === e2 && parseInt(m5.vals.tot, 10) === et) {
+            addStar('m5', 1); fb.textContent = `⭐ Brilliant! ${e1} + ${e2} = ${et}`; fb.className = 'feedback-box ok show';
+            setTimeout(m5New, 1000);
+          } else if (parseInt(m5.vals.b1, 10) !== e1) {
+            m5.active = 'b1'; m5Render();
+            fb.textContent = `Check Tens box: ${m5.tens / 10} × ${m5.mult} = ${(m5.tens / 10) * m5.mult}, times 10 is ${e1}!`;
+            fb.className = 'feedback-box info show';
+          } else if (parseInt(m5.vals.b2, 10) !== e2) {
+            m5.active = 'b2'; m5Render();
+            fb.textContent = `Check Ones box: ${m5.ones} × ${m5.mult} = ?`; fb.className = 'feedback-box info show';
+          } else {
+            m5.active = 'tot'; m5Render();
+            fb.textContent = `Now add the two boxes: ${e1} + ${e2} = ?`; fb.className = 'feedback-box info show';
+          }
+        }
+      });
+
+      /* =====================================================
+         MODULE 6: PERIMETER EXPLORER (WEEK 5)
+         ===================================================== */
+      let m6Mode = 'rect', m6 = { edges: [], perim: 0, inp: '', unit: 'cm' };
+      document.getElementById('m6-modes').addEventListener('click', e => {
+        const b = e.target.closest('.chip-btn');
+        if (!b) return;
+        document.querySelectorAll('#m6-modes .chip-btn').forEach(x => x.classList.remove('active'));
+        b.classList.add('active'); m6Mode = b.dataset.pm; m6New();
+      });
+
+      function m6New() {
+        const unit = Math.random() < 0.5 ? 'cm' : 'm';
+        let edges = [];
+        if (m6Mode === 'rect') {
+          const w = randInt(3, 12), h = randInt(3, 10);
+          edges = [
+            { x1: 50, y1: 35, x2: 210, y2: 35, lx: 130, ly: 25, val: w },
+            { x1: 210, y1: 35, x2: 210, y2: 145, lx: 228, ly: 95, val: h },
+            { x1: 210, y1: 145, x2: 50, y2: 145, lx: 130, ly: 166, val: w },
+            { x1: 50, y1: 145, x2: 50, y2: 35, lx: 30, ly: 95, val: h }
+          ];
+        } else {
+          const top = randInt(3, 6), right1 = randInt(2, 4), step = randInt(3, 5), right2 = randInt(2, 4);
+          const bot = top + step, left = right1 + right2;
+          edges = [
+            { x1: 50, y1: 30, x2: 130, y2: 30, lx: 90, ly: 20, val: top },
+            { x1: 130, y1: 30, x2: 130, y2: 85, lx: 144, ly: 60, val: right1 },
+            { x1: 130, y1: 85, x2: 210, y2: 85, lx: 170, ly: 76, val: step },
+            { x1: 210, y1: 85, x2: 210, y2: 145, lx: 226, ly: 118, val: right2 },
+            { x1: 210, y1: 145, x2: 50, y2: 145, lx: 130, ly: 165, val: bot },
+            { x1: 50, y1: 145, x2: 50, y2: 30, lx: 32, ly: 92, val: left }
+          ];
+        }
+        m6 = { edges, perim: edges.reduce((s, e) => s + e.val, 0), inp: '', unit };
+        document.getElementById('m6-unit').textContent = unit;
+        document.getElementById('m6-slot').textContent = '?';
+        document.getElementById('m6-trace-txt').textContent = '';
+        document.getElementById('m6-fb').className = 'feedback-box';
+
+        const svg = document.getElementById('m6-svg');
+        svg.innerHTML = edges.map((e, i) => `
+          <line id="m6-e-${i}" class="edge-line" x1="${e.x1}" y1="${e.y1}" x2="${e.x2}" y2="${e.y2}"/>
+          <text class="edge-label" x="${e.lx}" y="${e.ly}" text-anchor="middle">${e.val}${unit}</text>
+        `).join('');
+      }
+
+      document.getElementById('m6-trace-btn').onclick = () => {
+        let sum = 0, parts = [];
+        m6.edges.forEach((e, i) => {
+          setTimeout(() => {
+            const el = document.getElementById(`m6-e-${i}`);
+            if (el) el.classList.add('traced');
+            sum += e.val; parts.push(e.val);
+            document.getElementById('m6-trace-txt').textContent = `${parts.join(' + ')} = ${sum} ${m6.unit}`;
+          }, i * 420);
+        });
+      };
+
+      buildKeypad(document.getElementById('m6-keypad'), {
+        onKey: k => {
+          if (k === 'clear') m6.inp = ''; else if (k === 'back') m6.inp = m6.inp.slice(0, -1); else if (m6.inp.length < 3) m6.inp += k;
+          document.getElementById('m6-slot').textContent = m6.inp || '?';
+        },
+        onSubmit: () => {
+          const fb = document.getElementById('m6-fb');
+          if (parseInt(m6.inp, 10) === m6.perim) {
+            addStar('m6', 1); fb.textContent = `⭐ Great! Perimeter = ${m6.perim} ${m6.unit}`; fb.className = 'feedback-box ok show';
+            setTimeout(m6New, 950);
+          } else {
+            fb.textContent = 'Tap "✨ Trace Sides" to walk around the outside and add every edge!'; fb.className = 'feedback-box err show';
+          }
+        }
+      });
+
+      /* =========================================
+         INITIALIZE ALL MODULES
+         ========================================= */
+      try {
+        refreshStarDisplays();
+        m1RenderPills();
+        m1NextQuestion();
+        m2NewProblem();
+        m2UpdateExplorer();
+        m2NewTri();
+        m2NewDiv10();
+        m3ExpRender();
+        m3PlaceNew();
+        m3ConvNew();
+        m4LabRender();
+        m4P2LNew();
+        m4L2PNew();
+        m4BuildNew();
+        m5New();
+        m6New();
+      } catch (err) {
+        console.error('Initialization error:', err);
+      }
+    })();
+  </script>
+</body>
+</html>
